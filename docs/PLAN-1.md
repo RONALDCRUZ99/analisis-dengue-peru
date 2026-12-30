@@ -3,7 +3,7 @@
 > Objetivo: convertir las fuentes oficiales en datos limpios, validados y agregados, listos para el
 > tablero, con un proceso que cualquiera pueda volver a correr y obtener los mismos números.
 >
-> Estado: en curso · inicio 2026-12-29
+> Estado: ✅ cerrado · 2026-12-29 → 2026-12-30
 
 ## Herramientas y por qué
 
@@ -36,8 +36,8 @@ data/public/    ORO     · agregados sin datos personales → esto lee la web (S
 | 1.6 | Población INEI por distrito 2018–2026 (denominador de la incidencia) | 1 892 distritos, jerarquía sin diferencias → [POBLACION.md](POBLACION.md) | ✅ |
 | 1.7 | Oro: agregados públicos con supresión de celdas pequeñas y conciliación | 4 archivos JSON (~1,8 MB) + metadatos → [DICCIONARIO.md](DICCIONARIO.md) | ✅ |
 | 1.8 | Año en curso: sala situacional semanal (PDF) → resumen nacional semanal y tabla por departamento validada (D-013) | `oro/sala_actual.json` + historial semanal | ✅ |
-| 1.9 | Clima histórico (Open-Meteo) por capital de provincia | Base del análisis de rezago | ⏳ |
-| 1.10 | Pruebas + [DICCIONARIO.md](DICCIONARIO.md) + [DECISIONES.md](DECISIONES.md) | Documentación completa | 🔄 falta cerrar con 1.8 y 1.9 |
+| 1.9 | Clima histórico (NASA POWER) por provincia en semanas epidemiológicas, incremental (D-014) | `clima_semanal_provincia.parquet` + `oro/clima_semanal_provincia.json` | ✅ |
+| 1.10 | Pruebas + [DICCIONARIO.md](DICCIONARIO.md) + [DECISIONES.md](DECISIONES.md) | Documentación completa (21 pruebas) | ✅ |
 
 ## Cómo correrlo
 
@@ -56,10 +56,11 @@ python -m etl.geografia       # 1.5  baja el mapa del IGN (HDX) y cruza los caso
 python -m etl.poblacion       # 1.6  población INEI por distrito y año, con validación jerárquica
 python -m etl.oro             # 1.7  agregados públicos (data/public/oro) y diccionario
 python -m etl.sala            # 1.8  última sala situacional del CDC (resumen + departamentos validados)
+python -m etl.clima           # 1.9  clima semanal por provincia (primera vez ~12 min; luego incremental)
 python -m pytest -q           # pruebas
 ```
 
-## Lo aprendido hasta ahora
+## Lo aprendido
 
 - **Perfilar antes de confiar:** el CSV oficial traía comas y comillas rotas; sin revisarlo, el modo
   «flexible» habría perdido filas en silencio.
@@ -67,3 +68,21 @@ python -m pytest -q           # pruebas
 - **Las reglas de calidad también se equivocan:** R13 decía que casi todo era duplicado; el número
   absurdo delató el error en la regla. Un resultado imposible es una pista, no una conclusión.
 - **Respetar a la fuente:** si un portal no admite programas, se descarga a mano y se documenta.
+- **Toda fuente se valida contra otra:** los totales de Piura coincidieron con el PDF del CDC; la población
+  del INEI cuadra en su jerarquía; la tabla del PDF solo se acepta si suma el total nacional.
+- **Una fuente frágil se trata como frágil:** el PDF del CDC cambia de formato; es mejor mostrar el último
+  dato válido con su fecha que un número mal leído.
+- **Privacidad por diseño:** la dirección se descarta al inicio, y hay pruebas que impiden publicar campos
+  personales o celdas pequeñas.
+- **Incremental y respetuoso:** solo se descarga lo que cambió, con pausas e identificación honesta.
+
+## Resultado del plan
+
+| Capa | Contenido |
+|---|---|
+| Bronce (privada) | CSV del CDC, mapa IGN, población INEI, PDF semanal |
+| Plata (privada) | 1 065 274 casos limpios, sin dirección |
+| Oro (pública) | anual, semanal, perfil, sala 2026, clima, territorio, población, calidad y linaje |
+
+Siguiente: **plan 2 · análisis exploratorio** (estacionalidad, canal endémico, clima y rezago).
+

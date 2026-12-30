@@ -110,3 +110,33 @@
 - **Pendiente sugerido:** pedir al CDC (cdc.respuesta@dge.gob.pe) los datos 2026 en formato abierto. El
   CSV anual (~oct. 2027) reemplazará lo leído del PDF.
 - **Resultado actual:** resumen SE 49-2026 (170 988 casos, 271 fallecidos); departamentos al corte SE 47.
+
+## D-014 · Clima histórico por provincia con NASA POWER (2026-12-30)
+
+- **Decisión:** clima diario de NASA POWER (MERRA-2) en el punto central de cada una de las 196 provincias,
+  agregado a semanas epidemiológicas: lluvia (suma), temperatura media/máx./mín. y humedad (promedios).
+- **Por qué provincia:** un departamento mezcla costa, sierra y selva; promediar su clima no tiene sentido.
+- **Por qué NASA POWER:** 196 puntos × 26 años diarios superan el límite gratuito de Open-Meteo; NASA POWER
+  da cada punto completo en una consulta (~3,5 s). Es la misma fuente del estudio de Zenodo (Niño costero).
+  Open-Meteo se reserva para el clima actual en el tablero (lo pide el navegador).
+- **Incremental:** la primera carga tarda ~12 min; luego se vuelven a pedir solo las últimas 4 semanas de
+  cada provincia (NASA completa los días recientes con retraso). `dias_con_dato` < 7 marca semanas incompletas.
+- **Limitación:** es un dato modelado (reanálisis, ~50 km), no de estación meteorológica: sirve para
+  tendencias y rezagos, no para el valor exacto de una ciudad.
+
+## D-015 · Años epidémicos y canal endémico (2026-12-30)
+
+- **Contexto:** el canal endémico de la OPS calcula lo «normal» de cada semana con los años previos y pide
+  excluir los años epidémicos. Hay que definir cuáles son, de forma reproducible.
+- **Pruebas (todas con 7 años previos):**
+  1. Tukey (Q3 + 1,5 RIC) con casos crudos: Piura 2024 (32 246) no salía epidémico porque 2023 (79 304)
+     estaba en la base. Una epidemia escondía a la siguiente.
+  2. Igual, pero sacando de la base los epidémicos ya detectados: marcaba 7 años nacionales; el dengue
+     crece con los años y cualquier aumento parecía atípico.
+  3. Tukey en escala logarítmica, sacando los ya detectados: a nivel nacional detecta exactamente 2017,
+     2023 y 2024 (las tres epidemias registradas) ✅. Por departamento es inestable en series muy
+     variables (Piura: de 125 casos en 2020 a 79 304 en 2023 → solo marcaba 2015).
+- **Decisión:** en cada departamento se excluyen sus años epidémicos (regla 3) **y** los nacionales.
+  Base de 7 años; si quedan menos de 5, se amplía hasta 10 años atrás.
+- **Limitación:** con la expansión del dengue (p. ej. Lima), un año puede salir «epidemia» frente a una
+  base de años en que la enfermedad casi no existía allí; el tablero lo explicará.

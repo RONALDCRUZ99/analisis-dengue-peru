@@ -3,14 +3,24 @@
 Proyecto independiente de análisis de datos para la comunidad: dónde está el dengue, si está por
 encima de lo normal y qué puede venir, en un tablero web con mapa que se actualiza solo.
 
-**Estado:** Plan 0 (preguntas y fuentes) → [docs/PLAN-0.md](docs/PLAN-0.md)
+**Estado:** ✅ [Plan 0](docs/PLAN-0.md) preguntas y fuentes · ✅ [Plan 1](docs/PLAN-1.md) ETL · ⏭ Plan 2 análisis exploratorio
+
+Documentación: [calidad](docs/CALIDAD.md) · [geografía](docs/GEOGRAFIA.md) · [población](docs/POBLACION.md) ·
+[diccionario](docs/DICCIONARIO.md) · [decisiones](docs/DECISIONES.md)
 
 ## Fuentes
 
+- Sala situacional de dengue, CDC-MINSA (PDF semanal, año en curso)
+- Población proyectada por distrito 2018–2026, INEI
+- Clima diario: NASA POWER (MERRA-2), NASA Langley Research Center
 - Vigilancia Epidemiológica de dengue, CDC-MINSA · Plataforma Nacional de Datos Abiertos (ODC-By)
 - Límites administrativos del Perú, COD-AB (OCHA/HDX, fuente IGN) (CC BY-IGO)
+
+## Referencias
+
 - Evangelista Sifuentes, R. Y. (2026). Datos y código: Niño Costero y dengue en el norte del Perú,
-  2000–2025. Zenodo. https://doi.org/10.5281/zenodo.25212840 (CC BY 4.0)
+  2000–2025. Zenodo. https://doi.org/10.5281/zenodo.25212840 (CC BY 4.0). Referencia metodológica
+  (rezagos del clima); sus datos no se usan en este proceso.
 
 ## Aviso
 

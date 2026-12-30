@@ -106,3 +106,20 @@ def test_sala_lee_frases_del_resumen():
              "en el Perú 9069 casos siendo el acumulado 136679.")
     assert FRASE_RESUMEN.search(texto).groups() == ("47", "2026", "136679", "194", "147", "47")
     assert FRASE_SEMANA.search(texto).groups() == ("47", "2026", "9069", "136679")
+
+
+# --- Clima: días → semanas epidemiológicas ---
+@pytest.mark.parametrize("dia, anio, semana", [
+    ("2023-01-01", 2023, 1),   # domingo 1 de enero: empieza la SE 1
+    ("2009-01-01", 2008, 53),  # jueves: pertenece a la SE 53 de 2008
+    ("2020-12-31", 2020, 53),  # 2020 tuvo 53 semanas
+    ("2024-12-31", 2025, 1),   # martes: su miércoles cae en 2025 → SE 1 de 2025
+])
+def test_clima_semana_epidemiologica(dia, anio, semana):
+    from etl.clima import SEMANAL
+    con = duckdb.connect()
+    con.execute(PASOS[0])
+    con.execute("CREATE TABLE diario AS SELECT '2001' ubigeo_prov, CAST(? AS DATE) fecha, 1.0 lluvia_mm, "
+                "25.0 temp_media, 30.0 temp_max, 20.0 temp_min, 70.0 humedad", [dia])
+    fila = con.execute(f"SELECT anio, semana FROM ({SEMANAL})").fetchone()
+    assert fila == (anio, semana)

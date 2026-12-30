@@ -56,3 +56,33 @@
 | `sexo` | texto | M o F |
 | `casos` | entero | casos notificados (confirmados + probables); null si está suprimido |
 | `suprimido` | lógico | true si había de 1 a 4 casos y se ocultó el valor |
+
+## Archivos de otros pasos
+
+### clima_semanal_provincia.json (`etl.clima`, NASA POWER, desde 2018)
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| `ubigeo_prov` | texto | provincia (4 dígitos); clima en su punto central |
+| `anio`, `semana` | entero | semana epidemiológica |
+| `lluvia_mm` | decimal | lluvia total de la semana (mm) |
+| `temp_media`, `temp_max`, `temp_min` | decimal | temperatura a 2 m, promedio semanal de los valores diarios (°C) |
+| `humedad` | decimal | humedad relativa a 2 m, promedio semanal (%) |
+| `dias_con_dato` | entero | días con dato en la semana (< 7 = semana incompleta) |
+
+El histórico completo 2000→hoy está en `data/public/clima_semanal_provincia.parquet` (incluye `inicio`).
+
+### sala_actual.json (`etl.sala`, sala situacional del CDC, año en curso)
+
+| Campo | Descripción |
+|---|---|
+| `resumen` | `anio`, `semana`, `casos_acumulados`, `casos_semana`, `defunciones` (`_relacionadas`, `_en_investigacion`) |
+| `resumen_es_de_esta_semana` | false si el PDF de la última semana no se pudo leer y se muestra el anterior |
+| `departamentos` | por departamento: casos, casos de la semana, incidencia, formas clínicas, defunciones, letalidad (%) |
+| `departamentos_semana` | semana de la última tabla por departamento que pasó la validación (D-013) |
+| `avisos` | qué no se pudo leer o validar esta semana |
+
+### sala_historial.json
+
+Una fila por semana leída: `anio, semana, casos_acumulados, casos_semana, defunciones,
+defunciones_relacionadas, defunciones_en_investigacion` (nacional).
