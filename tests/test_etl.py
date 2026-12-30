@@ -82,3 +82,27 @@ def test_oro_suprime_celdas_pequenas():
 def test_oro_concilia_con_la_plata():
     controles = _cargar("metadatos.json")["conciliacion"]
     assert len(set(controles.values())) == 1
+
+
+# --- Sala situacional (PDF del CDC): frases y filas reales de la SE 47-2026 ---
+from etl.sala import FILA, FRASE_RESUMEN, FRASE_SEMANA  # noqa: E402
+
+
+def test_sala_lee_fila_de_departamento():
+    fila = FILA.findall("PIURA 22742 1403 1036,12 18768 82,53 3880 17,06 94 0,41 13 10 23 0,10")[0]
+    assert fila[0] == "PIURA" and fila[1] == "22742" and fila[12] == "23"   # casos y fallecidos totales
+
+
+def test_sala_lee_fila_peru_y_nombres_compuestos():
+    texto = ("MADRE DE DIOS 3817 76 1793,07 3244 84,99 547 14,33 26 0,68 11 0 11 0,29\n"
+             "Perú 136679 9069 394,52 117268 85,80 18857 13,80 553 0,40 147 47 194 0,14")
+    filas = FILA.findall(texto)
+    assert [f[0] for f in filas] == ["MADRE DE DIOS", "Perú"]
+
+
+def test_sala_lee_frases_del_resumen():
+    texto = ("Hasta la SE 47 del 2026, se han notificado 136679 casos de dengue en el país, se reportó 194 "
+             "defunciones (147 relacionadas a dengue y 47 en investigación). En la SE 47 - 2026 se han reportado "
+             "en el Perú 9069 casos siendo el acumulado 136679.")
+    assert FRASE_RESUMEN.search(texto).groups() == ("47", "2026", "136679", "194", "147", "47")
+    assert FRASE_SEMANA.search(texto).groups() == ("47", "2026", "9069", "136679")

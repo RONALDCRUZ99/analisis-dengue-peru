@@ -97,3 +97,16 @@
 - **Advertencia para el análisis:** distritos muy pequeños dan incidencias enormes con pocos casos
   (Llipata: 172 casos, 1 891 hab. → 9 096 por 100 000). El tablero mostrará siempre casos junto a la
   tasa; el suavizado de tasas se evalúa en el plan 2.
+
+## D-013 · Año en curso desde el PDF del CDC: solo lo legible y validado (opción A) (2026-12-30)
+
+- **Contexto:** la sala situacional semanal cambia de formato: en las SE 43, 46 y 47 de 2026 las tablas
+  vinieron como texto; en la SE 48 y 49, como imágenes. La sala interactiva es una app Shiny (sin datos
+  descargables) y las tablas por distrito de 2026 no existen en la ruta de años anteriores.
+- **Decisión (elegida por el usuario):** cada semana se lee el resumen nacional (frases del PDF). La
+  tabla por departamento solo se publica si viene como texto y valida (suma de departamentos = Perú;
+  formas clínicas = casos; tabla = resumen). Si no, se conserva la última tabla válida con su semana y
+  un aviso. Se descartó el OCR (opción B) por el riesgo de leer mal números de salud.
+- **Pendiente sugerido:** pedir al CDC (cdc.respuesta@dge.gob.pe) los datos 2026 en formato abierto. El
+  CSV anual (~oct. 2027) reemplazará lo leído del PDF.
+- **Resultado actual:** resumen SE 49-2026 (170 988 casos, 271 fallecidos); departamentos al corte SE 47.

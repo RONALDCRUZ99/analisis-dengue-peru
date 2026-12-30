@@ -35,7 +35,7 @@ data/public/    ORO     · agregados sin datos personales → esto lee la web (S
 | 1.5 | Geografía: límites IGN (HDX) y cruce por ubigeo | 99,83 % de casos con polígono; 10 distritos nuevos en su provincia → [GEOGRAFIA.md](GEOGRAFIA.md) | ✅ |
 | 1.6 | Población INEI por distrito 2018–2026 (denominador de la incidencia) | 1 892 distritos, jerarquía sin diferencias → [POBLACION.md](POBLACION.md) | ✅ |
 | 1.7 | Oro: agregados públicos con supresión de celdas pequeñas y conciliación | 4 archivos JSON (~1,8 MB) + metadatos → [DICCIONARIO.md](DICCIONARIO.md) | ✅ |
-| 1.8 | Año en curso: sala situacional semanal (PDF) → fallecidos, serotipos, distrito | Datos 2026 | ⏳ |
+| 1.8 | Año en curso: sala situacional semanal (PDF) → resumen nacional semanal y tabla por departamento validada (D-013) | `oro/sala_actual.json` + historial semanal | ✅ |
 | 1.9 | Clima histórico (Open-Meteo) por capital de provincia | Base del análisis de rezago | ⏳ |
 | 1.10 | Pruebas + [DICCIONARIO.md](DICCIONARIO.md) + [DECISIONES.md](DECISIONES.md) | Documentación completa | 🔄 falta cerrar con 1.8 y 1.9 |
 
@@ -55,6 +55,7 @@ python -m etl.calidad         # 1.4  valida; si falla una regla «error», se de
 python -m etl.geografia       # 1.5  baja el mapa del IGN (HDX) y cruza los casos por ubigeo
 python -m etl.poblacion       # 1.6  población INEI por distrito y año, con validación jerárquica
 python -m etl.oro             # 1.7  agregados públicos (data/public/oro) y diccionario
+python -m etl.sala            # 1.8  última sala situacional del CDC (resumen + departamentos validados)
 python -m pytest -q           # pruebas
 ```
 
