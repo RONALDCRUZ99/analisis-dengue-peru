@@ -1,0 +1,18 @@
+# Datos crudos (microdatos con edad/sexo/localidad): nunca al repositorio
+data/raw/
+data/interim/
+*.csv.gz
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Node / web
+node_modules/
+.next/
+.vercel/
+# Secretos
+.env
+.env.*
+!.env.example
