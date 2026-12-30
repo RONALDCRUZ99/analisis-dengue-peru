@@ -172,3 +172,15 @@
   se muestran en su provincia (como D-010). Nombres distintos se corrigen en `ALIAS` (Nazca → Nasca).
 - **Lo que no cambia:** el CSV histórico (2000–2025) sigue siendo la base del análisis; la sala diaria solo
   cubre el año en curso y el PDF semanal queda como respaldo.
+
+## D-019 · Estilo visual cívico-editorial con tema claro y oscuro (2026-12-30)
+
+- **Pedido del usuario:** más color y un estilo moderno, con modo claro y oscuro como rcruzh.com. Referencia
+  visual generada con Gemini (`docs/boceto/Gemini_Generated_Image_*.jpeg`) y propuesta «civic-editorial bento».
+- **Decisión:** claro editorial (#f6f7f9 / tarjetas blancas) y oscuro pizarra (#0b1120 / #111827), selector ☀/☾
+  que se recuerda (`localStorage dengue:tema`; si no hay elección, el tema del sistema). Tipografía Geist con cifras
+  tabulares. Color solo para datos y estados: rampa cálida ámbar → carmesí para magnitudes del mapa; colores de
+  estado del canal endémico (OPS) siempre con ícono + texto.
+- **Cambios de interacción:** cabecera fija con buscador de departamento o distrito (Ctrl K), pestañas y
+  pastillas de estado; mapa y ranking sincronizados (incidencia · casos · fallecidos · canal); curva con zona de
+  epidemia, sombreado de semanas en consolidación y vista «zoom al canal»; referencias de 2017 y 2023 en el mar.

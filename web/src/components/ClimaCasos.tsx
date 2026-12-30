@@ -68,7 +68,7 @@ export default function ClimaCasos({ datos, anio, mar }: Props) {
         divergente colorPos="var(--calido)" colorNeg="var(--frio)" marcasCada={4} />
       <h3>Lluvia: diferencia con lo normal (mm por semana) · {nombre}</h3>
       <Barras datos={lluvia} titulo={`Anomalía de lluvia en ${nombre}`} unidad=" mm" decimales={1} alto={120}
-        divergente colorPos="var(--frio)" colorNeg="var(--serie-2)" marcasCada={4} />
+        divergente colorPos="var(--frio)" colorNeg="var(--seco)" marcasCada={4} />
       <p className="fuente">
         Rojo = más cálido · azul = más frío o más lluvioso · naranja = más seco que el promedio de esa semana en otros años.
         Clima: NASA POWER (modelo, celdas de ~50 km), no estaciones. <b>Asociación, no causa.</b>

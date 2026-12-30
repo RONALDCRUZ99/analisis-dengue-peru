@@ -10,6 +10,7 @@ export interface Barra {
   valor: number | null;
   detalle?: string;
   tenue?: boolean;
+  etiqueta_valor?: boolean;
 }
 
 interface Props {
@@ -22,18 +23,19 @@ interface Props {
   colorPos?: string;
   colorNeg?: string;
   marcasCada?: number;
+  referencias?: { valor: number; texto: string; color?: string }[];
 }
 
 
 export default function Barras({
   datos, titulo, unidad = "", decimales = 0, alto = 180, divergente = false,
-  colorPos = "var(--serie-1)", colorNeg = "var(--frio)", marcasCada = 4,
+  colorPos = "var(--serie)", colorNeg = "var(--frio)", marcasCada = 4, referencias = [],
 }: Props) {
   const [hover, setHover] = useState<number | null>(null);
   const [caja, A] = useAncho<HTMLDivElement>();
-  const M = { izq: 46, der: 8, arr: 8, abj: 22 };
+  const M = { izq: 46, der: 8, arr: datos.some((d) => d.etiqueta_valor) ? 22 : 10, abj: 22 };
   const valores = datos.map((d) => d.valor ?? 0);
-  const max = Math.max(...valores, 0);
+  const max = Math.max(...valores, ...referencias.map((r) => r.valor), 0);
   const min = divergente ? Math.min(...valores, 0) : 0;
   const rango = max - min || 1;
   const h = alto - M.arr - M.abj;
@@ -59,7 +61,18 @@ export default function Barras({
             ) : null,
           )}
         </g>
+        <defs>
+          <pattern id="rayado" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="6" fill={colorPos} opacity={0.35} /><line x1="0" y1="0" x2="0" y2="6" stroke={colorPos} strokeWidth="3" />
+          </pattern>
+        </defs>
         <line className="base" x1={M.izq} x2={A - M.der} y1={y(0)} y2={y(0)} />
+        {referencias.map((r) => (
+          <g key={r.texto}>
+            <line x1={M.izq} x2={A - M.der} y1={y(r.valor)} y2={y(r.valor)} stroke={r.color ?? "var(--text-3)"} strokeDasharray="5 4" strokeWidth={1.2} />
+            <text x={M.izq + 6} y={y(r.valor) - 5} className="etq-ref" style={{ fill: r.color ?? "var(--text-2)" }}>{r.texto}</text>
+          </g>
+        ))}
         {datos.map((d, i) => {
           if (d.valor == null) return null;
           const top = y(Math.max(d.valor, 0));
@@ -73,9 +86,12 @@ export default function Barras({
                 width={Math.max(paso * 0.76, 1)}
                 height={alto_}
                 rx={Math.min(3, paso * 0.3)}
-                fill={d.valor >= 0 ? colorPos : colorNeg}
-                opacity={d.tenue ? 0.45 : hover === null || hover === i ? 1 : 0.55}
+                fill={d.tenue ? "url(#rayado)" : d.valor >= 0 ? colorPos : colorNeg}
+                opacity={hover === null || hover === i ? 1 : 0.55}
               />
+              {d.etiqueta_valor && paso >= 28 && (
+                <text x={M.izq + i * paso + paso / 2} y={top - 6} textAnchor="middle" className="etq-dato">{num(d.valor)}</text>
+              )}
             </g>
           );
         })}

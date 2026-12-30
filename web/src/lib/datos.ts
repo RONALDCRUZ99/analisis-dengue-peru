@@ -14,3 +14,7 @@ export async function leerDepartamento(ubigeo: string): Promise<DatosDepartament
   if (!/^\d{2}$/.test(ubigeo)) throw new Error(`ubigeo inválido: ${ubigeo}`);
   return JSON.parse(await readFile(path.join(CARPETA, "dep", `${ubigeo}.json`), "utf8"));
 }
+
+export async function leerIndiceDescargas(): Promise<{ corte: string; archivos: Record<string, number> }> {
+  return JSON.parse(await readFile(path.join(CARPETA, "descargas", "indice.json"), "utf8"));
+}

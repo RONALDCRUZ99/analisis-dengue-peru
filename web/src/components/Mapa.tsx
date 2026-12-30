@@ -1,19 +1,18 @@
 "use client";
-// Mapa coroplético de incidencia (d3-geo sobre TopoJSON del IGN). Pasar el mouse o enfocar con teclado muestra el
-// resumen; clic o Enter abre la región (si tiene enlace). En pantallas táctiles el primer toque muestra el resumen
-// con un botón para abrirla. La tabla que acompaña al mapa es su equivalente accesible.
+// Mapa coroplético (d3-geo sobre TopoJSON del IGN). Pasar el mouse o enfocar con teclado muestra el resumen;
+// clic o Enter abre la región (si tiene enlace). En pantallas táctiles el primer toque muestra el resumen con un
+// botón para abrirla. La tabla que acompaña al mapa es su equivalente accesible.
 import { geoMercator, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
-import type { Topology, GeometryCollection } from "topojson-specification";
+import type { GeometryCollection, Topology } from "topojson-specification";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { claseIncidencia, ETIQUETAS_INCIDENCIA } from "@/lib/formato";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 export interface ValorRegion {
-  incidencia: number | null;
-  lineas: string[];
+  color: string;
+  lineas: ReactNode[];
   href?: string;
 }
 
@@ -22,13 +21,16 @@ interface Props {
   objeto: string;
   valores: Record<string, ValorRegion>;
   titulo: string;
+  leyenda: { color: string; texto: string }[];
+  tituloLeyenda: string;
+  nota?: ReactNode;
   etiquetas?: boolean;
   alto?: number;
 }
 
 type Region = Feature<Geometry, { ubigeo: string; nombre: string }>;
 
-export default function Mapa({ url, objeto, valores, titulo, etiquetas = false, alto = 620 }: Props) {
+export default function Mapa({ url, objeto, valores, titulo, leyenda, tituloLeyenda, nota, etiquetas = false, alto = 600 }: Props) {
   const [regiones, setRegiones] = useState<Region[] | null>(null);
   const [error, setError] = useState(false);
   const [activo, setActivo] = useState<{ ub: string; x: number; y: number; w: number; fijo: boolean } | null>(null);
@@ -81,11 +83,11 @@ export default function Mapa({ url, objeto, valores, titulo, etiquetas = false, 
               <path
                 key={r.ub}
                 d={r.d}
-                className={`inc-${claseIncidencia(v?.incidencia)}`}
+                style={{ fill: v?.color ?? "var(--r-nd)" }}
                 data-activo={activo?.ub === r.ub}
                 tabIndex={0}
                 role={v?.href ? "link" : "img"}
-                aria-label={`${r.nombre}: ${v?.lineas.join(". ") ?? "sin datos"}`}
+                aria-label={r.nombre}
                 onPointerMove={(e) => e.pointerType !== "touch" && setActivo({ ub: r.ub, ...posicion(e), fijo: false })}
                 onClick={(e) => {
                   if ((e.nativeEvent as PointerEvent).pointerType === "touch" && activo?.ub !== r.ub) {
@@ -106,44 +108,31 @@ export default function Mapa({ url, objeto, valores, titulo, etiquetas = false, 
           })}
           {etiquetas &&
             centros.map((c) => (
-              <text key={c.ub} x={c.c[0]} y={c.c[1]} className="etiqueta-mapa">
-                {c.nombre}
-              </text>
+              <text key={c.ub} x={c.c[0]} y={c.c[1]} className="etiqueta-mapa">{c.nombre}</text>
             ))}
         </svg>
       )}
       {activo && info && (
-        <div
-          className={`tooltip${activo.fijo ? " fijo" : ""}`}
-          style={{ left: Math.min(Math.max(activo.x + 14, 0), activo.w - 230), top: activo.y + 14 }}
-          role="status"
-        >
+        <div className={`tooltip${activo.fijo ? " fijo" : ""}`}
+          style={{ left: Math.min(Math.max(activo.x + 14, 0), activo.w - 240), top: activo.y + 14 }} role="status">
           <b>{nombreActivo}</b>
-          {info.lineas.map((l) => (
-            <div key={l}>{l}</div>
-          ))}
+          {info.lineas.map((l, i) => <div key={i}>{l}</div>)}
           {info.href &&
             (activo.fijo ? (
-              <Link prefetch={false} className="boton" href={info.href} style={{ marginTop: 6 }}>
-                Ver {nombreActivo} →
-              </Link>
+              <Link prefetch={false} className="boton" href={info.href} style={{ marginTop: 8 }}>Ver {nombreActivo} →</Link>
             ) : (
-              <div className="ayuda">Clic para ver el detalle →</div>
+              <div className="ayuda">Clic para ver provincias y distritos →</div>
             ))}
         </div>
       )}
-      <div className="leyenda" aria-hidden="true">
-        <span className="titulo">Incidencia por 100 000 habitantes</span>
-        {ETIQUETAS_INCIDENCIA.map((e, i) => (
-          <span key={e}>
-            <i className={`inc-${i}`} style={{ background: `var(--inc-${i})` }} />
-            {e}
-          </span>
-        ))}
-        <span>
-          <i style={{ background: "var(--inc-nd)" }} />
-          sin casos
-        </span>
+      <div className="mapa-pie">
+        <div className="leyenda" aria-label={tituloLeyenda}>
+          <span style={{ fontWeight: 600, color: "var(--text)" }}>{tituloLeyenda}</span>
+          {leyenda.map((l) => (
+            <span key={l.texto}><i style={{ background: l.color }} />{l.texto}</span>
+          ))}
+        </div>
+        {nota && <div className="fuente" style={{ margin: 0, maxWidth: 260 }}>{nota}</div>}
       </div>
     </div>
   );

@@ -4,7 +4,7 @@
 //   dep/<ubigeo>.json     un departamento: curva, canal, provincias, distritos, histórico, clima
 //   mapa/                 copia de los TopoJSON del IGN simplificados
 //   descargas/            tablas finales en CSV (UTF-8 con BOM) y Excel, con hoja «Léeme»
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import ExcelJS from "exceljs";
@@ -153,7 +153,20 @@ async function main() {
     await writeFile(path.join(SALIDA, "dep", `${ub}.json`), JSON.stringify(dep));
   }
 
+  // Índice del buscador: departamentos y distritos con casos en el año (se carga al enfocar el buscador).
+  const nombreDep = Object.fromEntries(departamentos.map((d) => [d.ubigeo, d.nombre]));
+  const titulo = (t) => t.toLowerCase().replace(/(^|[\s-])\p{L}/gu, (m) => m.toUpperCase());
+  const indice = [
+    ...departamentos.map((d) => ({ n: d.nombre, d: d.ubigeo, c: d.casos, t: "dep" })),
+    ...distritos.map((x) => ({ n: titulo(x.distrito), p: titulo(x.provincia), d: x.ubigeo_prov.slice(0, 2),
+      dn: nombreDep[x.ubigeo_prov.slice(0, 2)], c: x.casos, t: "dis" })),
+  ];
+  await writeFile(path.join(SALIDA, "buscar.json"), JSON.stringify(indice));
+
   await descargas(sala, departamentos, distritos, semanal, anual);
+  const archivos = {};
+  for (const a of await readdir(path.join(SALIDA, "descargas"))) archivos[a] = (await stat(path.join(SALIDA, "descargas", a))).size;
+  await writeFile(path.join(SALIDA, "descargas", "indice.json"), JSON.stringify({ corte: sala.corte, archivos }));
   console.log(`✓ public/datos: corte ${sala.corte}, ${departamentos.length} departamentos, descargas CSV y Excel`);
 }
 

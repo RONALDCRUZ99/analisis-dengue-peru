@@ -13,7 +13,7 @@ export default async function Metodologia() {
   const r = await leerResumen();
   return (
     <main id="contenido" className="contenedor">
-      <article className="prosa">
+      <article className="card prosa">
         <h1>Metodología y limitaciones</h1>
         <p>
           Proyecto comunitario independiente con datos abiertos. Todo el proceso (descarga, limpieza, validación, análisis) es
