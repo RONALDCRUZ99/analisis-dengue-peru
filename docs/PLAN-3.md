@@ -34,9 +34,9 @@ incidencia · tabla descargable · aviso de datos preliminares · fuente citada.
 |---|---|---|
 | 3.1 | Referentes y estándares | ✅ |
 | 3.2 | [Requisitos (RF/RNF) y contrato de datos](REQUERIMIENTOS-TABLERO.md) | ✅ borrador |
-| 3.3 | **[Boceto en blanco y negro](boceto/) → aprobación del usuario antes de programar** | 🔄 esperando aprobación |
-| 3.4 | Mapa: geometría IGN simplificada a TopoJSON (departamento, provincia) | |
-| 3.5 | Tablero: vistas Perú → departamento → provincia, tabla de distritos | |
-| 3.6 | Clima en vivo con Open-Meteo (desde el navegador) | |
+| 3.3 | **[Boceto en blanco y negro](boceto/) → aprobación del usuario antes de programar** | ✅ aprobado |
+| 3.4 | Mapa: geometría IGN simplificada a TopoJSON (`python -m etl.mapa`) | ✅ |
+| 3.5 | Tablero en `web/`: Perú → departamento (25 páginas) → provincias y distritos; descargas CSV y Excel | ✅ |
+| 3.6 | Clima y casos apilados (NASA POWER); pronóstico Open-Meteo precalculado en la tarea diaria | 🔄 pronóstico pendiente |
 | 3.7 | Pruebas: accesibilidad, rendimiento 3G, seguridad, cifras contra la capa oro | |
 | 3.8 | Despliegue en Vercel (con permiso) | |

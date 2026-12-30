@@ -1,0 +1,39 @@
+{
+  "name": "dengue-peru-tablero",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "datos": "node scripts/preparar-datos.mjs",
+    "predev": "node scripts/preparar-datos.mjs",
+    "dev": "next dev -p 3200",
+    "prebuild": "node scripts/preparar-datos.mjs",
+    "build": "next build",
+    "start": "npx serve out -l 3201",
+    "lint": "eslint",
+    "tipos": "tsc --noEmit"
+  },
+  "dependencies": {
+    "d3-geo": "3.1.2",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "topojson-client": "3.1.0"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "3.1.1",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/topojson-client": "3.1.5",
+    "@types/topojson-specification": "1.0.5",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "exceljs": "4.4.0",
+    "mapshaper": "0.8.40",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
