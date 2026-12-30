@@ -56,3 +56,18 @@
   edad, sexo y tipo). En una epidemia es esperable: son personas distintas.
 - **Decisión:** se informan (R13) pero no se eliminan; el CSV no tiene un identificador de caso para
   distinguir duplicados reales.
+
+## D-009 · Nombres geográficos del IGN, unión siempre por ubigeo (2026-12-30)
+
+- **Contexto:** en el CSV del CDC la «ñ» llega dañada desde la fuente (carácter de reemplazo «�»:
+  «NEPE�A», «BRE�A») y hay grafías distintas (Nazca/Nasca, Raimondi/Raymondi).
+- **Decisión:** los casos se unen al mapa solo por ubigeo; los nombres que ve el público salen del IGN.
+
+## D-010 · Mazamari y Pangoa en un solo polígono; distritos nuevos en su provincia (2026-12-30)
+
+- **Contexto:** el IGN dibuja Mazamari (120604) y Pangoa (120606) como «Mazamari - Pangoa» (120699),
+  zona con límite en controversia. Además, 10 distritos con casos se crearon después de 2015 (fecha de
+  los límites), por ejemplo Alto Trujillo (130112).
+- **Decisión:** tabla de equivalencias 120604/120606 → 120699. Los distritos sin polígono se pintan
+  dentro de su provincia y aparecen con nombre en el cuadro de distritos.
+- **Resultado:** 99,83 % de los casos caen en un polígono de distrito; el 100 % en uno de provincia.

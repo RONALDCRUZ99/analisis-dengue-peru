@@ -1,0 +1,195 @@
+{
+  "generado": "2026-12-30T05:20:25+00:00",
+  "mapa": {
+    "departamentos": 25,
+    "provincias": 196,
+    "distritos": 1873
+  },
+  "distritos_con_casos": 662,
+  "casos": 1065274,
+  "casos_con_poligono": 1063488,
+  "porcentaje_casos_con_poligono": 99.832,
+  "sin_poligono": [
+    {
+      "ubigeo": "130112",
+      "departamento": "LA LIBERTAD",
+      "provincia": "TRUJILLO",
+      "distrito": "ALTO TRUJILLO",
+      "casos": 1165,
+      "desde": 2024,
+      "hasta": 2025,
+      "provincia_en_mapa": "Trujillo"
+    },
+    {
+      "ubigeo": "080918",
+      "departamento": "CUSCO",
+      "provincia": "LA CONVENCION",
+      "distrito": "UNION ASHANINKA",
+      "casos": 197,
+      "desde": 2022,
+      "hasta": 2025,
+      "provincia_en_mapa": "La Convencion"
+    },
+    {
+      "ubigeo": "080917",
+      "departamento": "CUSCO",
+      "provincia": "LA CONVENCION",
+      "distrito": "MANITEA",
+      "casos": 111,
+      "desde": 2022,
+      "hasta": 2025,
+      "provincia_en_mapa": "La Convencion"
+    },
+    {
+      "ubigeo": "250307",
+      "departamento": "UCAYALI",
+      "provincia": "PADRE ABAD",
+      "distrito": "BOQUERON",
+      "casos": 71,
+      "desde": 2021,
+      "hasta": 2025,
+      "provincia_en_mapa": "Padre Abad"
+    },
+    {
+      "ubigeo": "080916",
+      "departamento": "CUSCO",
+      "provincia": "LA CONVENCION",
+      "distrito": "CIELO PUNCO",
+      "casos": 69,
+      "desde": 2022,
+      "hasta": 2025,
+      "provincia_en_mapa": "La Convencion"
+    },
+    {
+      "ubigeo": "080915",
+      "departamento": "CUSCO",
+      "provincia": "LA CONVENCION",
+      "distrito": "KUMPIRUSHIATO",
+      "casos": 63,
+      "desde": 2022,
+      "hasta": 2024,
+      "provincia_en_mapa": "La Convencion"
+    },
+    {
+      "ubigeo": "050513",
+      "departamento": "AYACUCHO",
+      "provincia": "LA MAR",
+      "distrito": "RIO MAGDALENA",
+      "casos": 36,
+      "desde": 2023,
+      "hasta": 2025,
+      "provincia_en_mapa": "La Mar"
+    },
+    {
+      "ubigeo": "250306",
+      "departamento": "UCAYALI",
+      "provincia": "PADRE ABAD",
+      "distrito": "HUIPOCA",
+      "casos": 33,
+      "desde": 2022,
+      "hasta": 2025,
+      "provincia_en_mapa": "Padre Abad"
+    },
+    {
+      "ubigeo": "050512",
+      "departamento": "AYACUCHO",
+      "provincia": "LA MAR",
+      "distrito": "UNION PROGRESO",
+      "casos": 25,
+      "desde": 2022,
+      "hasta": 2025,
+      "provincia_en_mapa": "La Mar"
+    },
+    {
+      "ubigeo": "221006",
+      "departamento": "SAN MARTIN",
+      "provincia": "TOCACHE",
+      "distrito": "SANTA LUCIA",
+      "casos": 16,
+      "desde": 2022,
+      "hasta": 2025,
+      "provincia_en_mapa": "Tocache"
+    }
+  ],
+  "equivalencias": {
+    "120604": "120699",
+    "120606": "120699"
+  },
+  "nombres_distintos": [
+    {
+      "ubigeo": "021806",
+      "cdc": "NEPE�A",
+      "ign": "Nepeña"
+    },
+    {
+      "ubigeo": "081106",
+      "cdc": "KOS�IPATA",
+      "ign": "Kosñipata"
+    },
+    {
+      "ubigeo": "110102",
+      "cdc": "LA TINGUI�A",
+      "ign": "La Tinguiña"
+    },
+    {
+      "ubigeo": "110301",
+      "cdc": "NAZCA",
+      "ign": "Nasca"
+    },
+    {
+      "ubigeo": "140115",
+      "cdc": "SA�A",
+      "ign": "Saña"
+    },
+    {
+      "ubigeo": "140201",
+      "cdc": "FERRE�AFE",
+      "ign": "Ferreñafe"
+    },
+    {
+      "ubigeo": "140202",
+      "cdc": "CA�ARIS",
+      "ign": "Cañaris"
+    },
+    {
+      "ubigeo": "150105",
+      "cdc": "BRE�A",
+      "ign": "Breña"
+    },
+    {
+      "ubigeo": "150501",
+      "cdc": "SAN VICENTE DE CA�ETE",
+      "ign": "San Vicente de Cañete"
+    },
+    {
+      "ubigeo": "150516",
+      "cdc": "ZU�IGA",
+      "ign": "Zuñiga"
+    },
+    {
+      "ubigeo": "170301",
+      "cdc": "I�APARI",
+      "ign": "Iñapari"
+    },
+    {
+      "ubigeo": "200701",
+      "cdc": "PARI�AS",
+      "ign": "Pariñas"
+    },
+    {
+      "ubigeo": "220505",
+      "cdc": "CU�UMBUQUI",
+      "ign": "Cuñumbuqui"
+    },
+    {
+      "ubigeo": "220703",
+      "cdc": "CASPIZAPA",
+      "ign": "Caspisapa"
+    },
+    {
+      "ubigeo": "250201",
+      "cdc": "RAIMONDI",
+      "ign": "Raymondi"
+    }
+  ]
+}

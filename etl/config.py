@@ -20,4 +20,11 @@ FUENTES = {
         # a un navegador: se descarga a mano desde la ficha (se actualiza ~1 vez al año). Ver DECISIONES.md.
         "acceso": "manual",
     },
+    "ign_limites": {
+        "nombre": "Límites administrativos del Perú, COD-AB (OCHA/HDX; fuente: Instituto Geográfico Nacional)",
+        "ficha": "https://data.humdata.org/dataset/cod-ab-per",
+        "url": "https://data.humdata.org/dataset/54fc7f4d-f4c0-4892-91f6-2fe7c1ecf363/resource/760d9671-f602-4e77-86ae-7c05ebb1d86b/download/per_admin_boundaries.geojson.zip",
+        "archivo": "ign_limites.geojson.zip",
+        "licencia": "CC BY-IGO",
+    },
 }

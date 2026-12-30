@@ -34,3 +34,10 @@ def test_inicio_semana_epidemiologica(anio, inicio):
     con = duckdb.connect()
     con.execute(PASOS[0])
     assert str(con.execute("SELECT inicio_se1(?)", [anio]).fetchone()[0]) == inicio
+
+
+def test_ubigeo_del_ign():
+    from etl.geografia import EQUIVALENCIAS, _ubigeo
+    assert _ubigeo("PE200104") == "200104"  # Castilla, Piura
+    assert _ubigeo("207") is None           # código del país, no es ubigeo
+    assert EQUIVALENCIAS["120606"] == "120699"  # Pangoa → «Mazamari - Pangoa»

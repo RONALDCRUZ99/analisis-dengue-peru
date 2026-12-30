@@ -9,5 +9,16 @@
     "sha256": "7865e8b2f5a7aef1e8dce159444891f2c2e59b311d574f28c55aaca5a9abb8ba",
     "archivo_fecha": "2026-12-30T04:46:37+00:00",
     "registrado": "2026-12-30T04:49:34+00:00"
+  },
+  "ign_limites": {
+    "nombre": "Límites administrativos del Perú, COD-AB (OCHA/HDX; fuente: Instituto Geográfico Nacional)",
+    "ficha": "https://data.humdata.org/dataset/cod-ab-per",
+    "url": "https://data.humdata.org/dataset/54fc7f4d-f4c0-4892-91f6-2fe7c1ecf363/resource/760d9671-f602-4e77-86ae-7c05ebb1d86b/download/per_admin_boundaries.geojson.zip",
+    "licencia": "CC BY-IGO",
+    "acceso": "automatico",
+    "tamano": 37696922,
+    "sha256": "6afa22abb4aa6a59bade919bdb63993695ace6ca6f0e6c6b6e0320c3fbb0e6c1",
+    "modificado": "Fri, 18 Dec 2026 15:33:54 GMT",
+    "descargado": "2026-12-30T05:10:08+00:00"
   }
 }
