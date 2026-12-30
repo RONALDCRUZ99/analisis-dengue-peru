@@ -1,0 +1,13 @@
+{
+  "cdc_dengue": {
+    "nombre": "Vigilancia Epidemiológica de dengue (CDC-MINSA)",
+    "ficha": "https://www.datosabiertos.gob.pe/dataset/vigilancia-epidemiol%C3%B3gica-de-dengue",
+    "url": "https://www.datosabiertos.gob.pe/sites/default/files/datos_abiertos_vigilancia_dengue_2000_2025_0.csv",
+    "licencia": "ODC-By 1.0",
+    "acceso": "manual",
+    "tamano": 117866478,
+    "sha256": "7865e8b2f5a7aef1e8dce159444891f2c2e59b311d574f28c55aaca5a9abb8ba",
+    "archivo_fecha": "2026-12-30T04:46:37+00:00",
+    "registrado": "2026-12-30T04:49:34+00:00"
+  }
+}

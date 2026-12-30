@@ -1,0 +1,128 @@
+{
+  "generado": "2026-12-30T04:56:40+00:00",
+  "fuente": "cdc_dengue",
+  "filas": 1065274,
+  "perfil": {
+    "anio_min": 2000,
+    "anio_max": 2025,
+    "distritos": 662,
+    "departamentos": 23,
+    "confirmados": 955112,
+    "graves": 4197
+  },
+  "reglas": [
+    {
+      "id": "R00",
+      "dimension": "Completitud",
+      "severidad": "error",
+      "regla": "no se pierde ninguna fila entre el CSV oficial y la capa plata",
+      "fallan": 0,
+      "porcentaje": 0.0
+    },
+    {
+      "id": "R01",
+      "dimension": "Exactitud sintáctica",
+      "severidad": "error",
+      "regla": "ubigeo de 6 dígitos",
+      "fallan": 0,
+      "porcentaje": 0.0
+    },
+    {
+      "id": "R02",
+      "dimension": "Consistencia",
+      "severidad": "error",
+      "regla": "ubigeo coherente con sus prefijos de departamento y provincia",
+      "fallan": 0,
+      "porcentaje": 0.0
+    },
+    {
+      "id": "R03",
+      "dimension": "Exactitud sintáctica",
+      "severidad": "error",
+      "regla": "año entre 2000 y el año actual",
+      "fallan": 0,
+      "porcentaje": 0.0
+    },
+    {
+      "id": "R04",
+      "dimension": "Exactitud sintáctica",
+      "severidad": "error",
+      "regla": "semana epidemiológica entre 1 y 53",
+      "fallan": 0,
+      "porcentaje": 0.0
+    },
+    {
+      "id": "R05",
+      "dimension": "Exactitud semántica",
+      "severidad": "aviso",
+      "regla": "semana 53 solo en años que la tienen",
+      "fallan": 81,
+      "porcentaje": 0.0076
+    },
+    {
+      "id": "R06",
+      "dimension": "Completitud",
+      "severidad": "error",
+      "regla": "forma clínica conocida (CIE-10 A97.0 / A97.1 / A97.2)",
+      "fallan": 0,
+      "porcentaje": 0.0
+    },
+    {
+      "id": "R07",
+      "dimension": "Consistencia",
+      "severidad": "error",
+      "regla": "la forma clínica coincide con el nombre de la enfermedad",
+      "fallan": 0,
+      "porcentaje": 0.0
+    },
+    {
+      "id": "R08",
+      "dimension": "Completitud",
+      "severidad": "error",
+      "regla": "tipo de diagnóstico confirmado o probable",
+      "fallan": 0,
+      "porcentaje": 0.0
+    },
+    {
+      "id": "R09",
+      "dimension": "Completitud",
+      "severidad": "aviso",
+      "regla": "sexo informado (M/F)",
+      "fallan": 0,
+      "porcentaje": 0.0
+    },
+    {
+      "id": "R10",
+      "dimension": "Completitud",
+      "severidad": "aviso",
+      "regla": "edad informada y con unidad conocida (años, meses, días)",
+      "fallan": 0,
+      "porcentaje": 0.0
+    },
+    {
+      "id": "R11",
+      "dimension": "Exactitud semántica",
+      "severidad": "aviso",
+      "regla": "edad posible (0 a 110 años); si no, se deja sin edad",
+      "fallan": 14,
+      "porcentaje": 0.0013
+    },
+    {
+      "id": "R12",
+      "dimension": "Consistencia",
+      "severidad": "aviso",
+      "regla": "un ubigeo tiene un solo nombre de distrito",
+      "fallan": 0,
+      "porcentaje": 0.0
+    },
+    {
+      "id": "R13",
+      "dimension": "Unicidad",
+      "severidad": "aviso",
+      "regla": "filas idénticas (pueden ser personas distintas con mismos datos: se informan, no se borran)",
+      "fallan": 266960,
+      "porcentaje": 25.0602
+    }
+  ],
+  "aprobado": true
+}

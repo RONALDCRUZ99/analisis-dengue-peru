@@ -1,0 +1,65 @@
+# Plan 1 · ETL (extraer, transformar, cargar)
+
+> Objetivo: convertir las fuentes oficiales en datos limpios, validados y agregados, listos para el
+> tablero, con un proceso que cualquiera pueda volver a correr y obtener los mismos números.
+>
+> Estado: en curso · inicio 2026-12-29
+
+## Herramientas y por qué
+
+| Herramienta | Para qué | Por qué esta |
+|---|---|---|
+| Python 3.12+ | Orquestar el proceso | Estándar en analítica; corre igual en tu PC y en GitHub Actions |
+| **DuckDB** | Leer el CSV de 118 MB y transformarlo con SQL | Base analítica embebida: sin servidor, rapidísima con CSV/Parquet, y se trabaja en SQL |
+| Parquet | Formato intermedio (columnar, comprimido, con tipos) | Estándar abierto de datos analíticos; 5–10× más liviano que CSV |
+| pytest | Pruebas del ETL | Que un cambio no rompa los números sin darnos cuenta |
+| ruff | Estilo y errores de código | Un solo comando, rápido |
+
+## Capas de datos (patrón medallón)
+
+```
+data/raw/       BRONCE  · archivos tal cual llegan de la fuente (NO se suben a git: microdatos)
+data/interim/   PLATA   · limpios y tipados, todavía por caso (NO se suben a git)
+data/public/    ORO     · agregados sin datos personales → esto lee la web (SÍ se sube)
+```
+
+## Pasos
+
+| # | Paso | Resultado | Estado |
+|---|---|---|---|
+| 1.1 | Entorno reproducible: `.venv`, `requirements.txt` con versiones fijas | Mismo entorno en cualquier PC | ✅ |
+| 1.2 | Extracción del CSV histórico con **manifiesto** (URL, fecha, tamaño, SHA-256) | Linaje: sabemos de dónde y cuándo vino cada dato | ✅ |
+| 1.3a | Reparar el CSV (comas y comillas rotas en `localidad`) y quitar `localidad` | 1 065 274 filas, 0 perdidas | ✅ |
+| 1.3 | Plata: tipos, edad en años, ubigeo de 6 dígitos, inicio de la SE, curso de vida | `data/interim/casos.parquet` (8,2 MB) | ✅ |
+| 1.4 | Calidad: 14 reglas ISO/IEC 25012 con informe (aprobado; 3 avisos) | `data/public/calidad.json` + [CALIDAD.md](CALIDAD.md) | ✅ |
+| 1.5 | Geografía: límites IGN (HDX) y cruce por ubigeo | Distritos sin polígono reportados | ⏳ |
+| 1.6 | Población por distrito (denominador de la incidencia) | Tasas por 100 000 hab. | ⏳ |
+| 1.7 | Oro: agregados públicos con supresión de celdas pequeñas | JSON para el tablero | ⏳ |
+| 1.8 | Año en curso: sala situacional semanal (PDF) → fallecidos, serotipos, distrito | Datos 2026 | ⏳ |
+| 1.9 | Clima histórico (Open-Meteo) por capital de provincia | Base del análisis de rezago | ⏳ |
+| 1.10 | Pruebas + `DICCIONARIO.md` + [DECISIONES.md](DECISIONES.md) | Documentación completa | 🔄 pruebas y decisiones listas |
+
+## Cómo correrlo
+
+```bash
+python -m venv .venv
+.venv/Scripts/activate        # Windows (en Linux/Mac: source .venv/bin/activate)
+pip install -r requirements.txt
+# 1.2 · El CSV del CDC se descarga a mano (ver DECISIONES D-002):
+#       https://www.datosabiertos.gob.pe/dataset/vigilancia-epidemiol%C3%B3gica-de-dengue
+#       → guárdalo como data/raw/cdc_dengue.csv
+python -m etl.extraer         # verifica y registra su huella en data/public/fuentes.json
+python -m etl.reparar         # 1.3a corrige filas rotas y quita la localidad
+python -m etl.limpiar         # 1.3  genera la capa plata
+python -m etl.calidad         # 1.4  valida; si falla una regla «error», se detiene
+python -m pytest -q           # pruebas
+```
+
+## Lo aprendido hasta ahora
+
+- **Perfilar antes de confiar:** el CSV oficial traía comas y comillas rotas; sin revisarlo, el modo
+  «flexible» habría perdido filas en silencio.
+- **Toda limpieza se prueba:** cada caso raro real quedó como prueba automática.
+- **Las reglas de calidad también se equivocan:** R13 decía que casi todo era duplicado; el número
+  absurdo delató el error en la regla. Un resultado imposible es una pista, no una conclusión.
+- **Respetar a la fuente:** si un portal no admite programas, se descarga a mano y se documenta.

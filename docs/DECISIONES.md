@@ -1,0 +1,58 @@
+# Registro de decisiones
+
+> Cada decisión importante: qué se decidió, por qué y qué se descartó. Si algún día se cambia,
+> se agrega una nueva entrada que la reemplaza (no se borra la anterior).
+
+## D-001 · Automatización en GitHub Actions, tablero estático en Vercel (2026-12-29)
+
+- **Decisión:** el ETL corre cada semana en GitHub Actions; publica agregados en el repo y Vercel
+  redespliega el tablero estático.
+- **Por qué:** costo $0, sin servidor encendido ni base de datos expuesta; los datos cambian una vez por semana.
+- **Descartado:** Render (donde está PickLog): su plan gratis no tiene tareas programadas y el servicio
+  se duerme. Power BI: no se actualiza solo gratis ni permite la navegación del mapa que buscamos.
+
+## D-002 · El CSV oficial del CDC se descarga a mano (2026-12-29)
+
+- **Contexto:** datosabiertos.gob.pe responde HTTP 418 a todo cliente automatizado (también a su API
+  y a `robots.txt`); solo atiende a navegadores.
+- **Decisión:** no suplantar a un navegador. La persona descarga el CSV desde la ficha y lo deja en
+  `data/raw/cdc_dengue.csv`; `etl.extraer` lo verifica y registra su huella SHA-256 en el manifiesto.
+- **Por qué:** respetar las reglas de acceso de la fuente. El archivo se actualiza ~1 vez al año, así
+  que el costo manual es mínimo. Lo semanal (PDF del CDC, mapa, clima) sí admite acceso automático.
+
+## D-003 · DuckDB + Parquet para el procesamiento (2026-12-29)
+
+- **Decisión:** transformar con SQL en DuckDB y guardar capas intermedias en Parquet (zstd).
+- **Por qué:** sin servidor; lee 118 MB en segundos; el CSV queda en 8,2 MB (14× menos); SQL es legible.
+- **Descartado:** pandas (más memoria, menos legible para reglas), Postgres en la nube (costo y superficie de ataque).
+
+## D-004 · Reparar el CSV leyendo desde los extremos de cada línea (2026-12-29)
+
+- **Contexto:** 87 filas tienen comas dentro de `localidad` y una tiene una comilla mal cerrada
+  (`"PSJE. VICTORIA N"51"`). El lector estricto de DuckDB se detiene; el modo flexible se tragaba líneas.
+- **Decisión:** `etl/reparar.py` toma los 11 campos de la derecha y los 3 de la izquierda (bien definidos);
+  `localidad` queda en medio y se descarta. Se compara con el lector CSV de Python en cada fila.
+- **Resultado:** 1 065 274 filas, 0 diferencias. Queda como prueba automática (`tests/test_etl.py`).
+
+## D-005 · Minimización de datos: fuera `localidad` y `localcod` (2026-12-29)
+
+- **Por qué:** no hacen falta para ninguna de las 4 preguntas y son lo que más acerca a identificar a
+  una persona (a veces es una dirección). Ley 29733 y principio de minimización.
+
+## D-006 · Edades imposibles quedan sin edad (2026-12-29)
+
+- **Contexto:** 14 casos con edades de 113 a 71 963 641 «años» (parecen documentos mal digitados).
+- **Decisión:** se conserva el caso (cuenta como caso) pero con edad vacía. Regla R11.
+
+## D-007 · Semana 53 en 2009 (2026-12-29)
+
+- **Contexto:** 81 casos de 2009 están en la SE 53, pero por el calendario epidemiológico 2009 tuvo 52 semanas.
+- **Decisión:** se conservan en 2009 y se informan (regla R05). En gráficos por fecha se ubicarán en la
+  SE 52 (se decide al construir los agregados, paso 1.7).
+
+## D-008 · Filas idénticas no se borran (2026-12-29)
+
+- **Contexto:** 266 960 filas son idénticas a otra una vez quitada la localidad (mismo distrito, semana,
+  edad, sexo y tipo). En una epidemia es esperable: son personas distintas.
+- **Decisión:** se informan (R13) pero no se eliminan; el CSV no tiene un identificador de caso para
+  distinguir duplicados reales.
