@@ -27,6 +27,19 @@ Fallecidos que no están en la base abierta pero sí en la sala SE 47: 2023 = 44
 | Casos 2024 | 271 531 | «280 000» | Cifra redondeada en declaraciones; puede incluir casos que luego se descartaron. |
 | Fallecidos 2026 | 271 (SE 49) | 621 según SINADEF ([El Búho](https://elbuho.pe/2026/12/emergencia-nacional-por-dengue-hay-621-fallecidos-hospitales-colapsados-y-falta-de-insumos-medicos/)) | Registros distintos: SINADEF cuenta certificados de defunción que mencionan dengue; el CDC cuenta muertes investigadas por vigilancia. No se mezclan. |
 
+## Fuentes nuevas encontradas (2026-12-30)
+
+| Fuente | Corte | Qué trae | Descarga |
+|---|---|---|---|
+| [Sala situacional diaria](https://app7.dge.gob.pe/maps2/shiny_sala_diaria_web/?enf=dengue) (CDC, app Shiny) | Diario, lunes a viernes, 08:00 (29-12-2026) | Casos confirmados y probables; defunciones y hospitalizados por semana; tabla por departamento y **por distrito**; edad y sexo | Botones «Descargar Excel» |
+| [Sala situacional semanal de metaxénicas](https://app7.dge.gob.pe/maps2/shiny_metaxenicas_web/) (CDC, app Shiny) | Semanal (SE 50 al 19-12-2026, actualizada el 23-12-2026) | **2021–2026** por departamento, provincia y distrito: casos, **defunciones**, incidencia, letalidad, tipo de diagnóstico, forma clínica, edad | Botones «Descargar» |
+| Ocupación de camas por dengue (DGOS-RENOXI, Power BI) | Diario | Camas ocupadas | Solo visualización |
+
+- Las dos apps del CDC cubren el vacío de 2026 por distrito y los fallecidos desde 2021.
+- `robots.txt` de app7.dge.gob.pe no existe (responde 503) y no se encontraron términos de uso.
+- Las descargas solo funcionan dentro de una sesión del navegador (Shiny): no hay un enlace directo al archivo.
+- La sala semanal de metaxénicas sale **antes** que el PDF (SE 50 ya publicada; el PDF va en la SE 49).
+
 ## Lecciones para el tablero
 
 1. **Cada cifra con su fecha de corte y su fuente.** Las cifras «no coinciden» casi siempre por el corte o la definición, no por error.
