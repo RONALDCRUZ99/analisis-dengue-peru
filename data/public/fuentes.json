@@ -31,5 +31,16 @@
     "sha256": "9436df29b883fd4a9db3705040a6668ff4efe7047c2643249b6b6bedd90d5c8b",
     "modificado": "Mon, 16 Feb 2026 22:05:15 GMT",
     "descargado": "2026-12-30T05:24:51+00:00"
+  },
+  "noaa_nino": {
+    "nombre": "Índices semanales de temperatura del mar (Niño 1+2, 3, 3.4, 4), NOAA Climate Prediction Center",
+    "ficha": "https://www.cpc.ncep.noaa.gov/data/indices/",
+    "url": "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for",
+    "licencia": "Dominio público (Gobierno de EE. UU.)",
+    "acceso": "automatico",
+    "tamano": 149172,
+    "sha256": "f301f5ed6960aa3b9a42bdf48756fc74102bc078389d6a1716d0d582dff0f395",
+    "modificado": "Tue, 29 Dec 2026 07:00:33 GMT",
+    "descargado": "2026-12-30T06:26:28+00:00"
   }
 }

@@ -34,4 +34,11 @@ FUENTES = {
         "archivo": "inei_poblacion.xlsx",
         "licencia": "Información pública del Estado peruano (se cita la fuente)",
     },
+    "noaa_nino": {
+        "nombre": "Índices semanales de temperatura del mar (Niño 1+2, 3, 3.4, 4), NOAA Climate Prediction Center",
+        "ficha": "https://www.cpc.ncep.noaa.gov/data/indices/",
+        "url": "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for",
+        "archivo": "noaa_wksst.txt",
+        "licencia": "Dominio público (Gobierno de EE. UU.)",
+    },
 }
