@@ -61,6 +61,35 @@ un tablero web estático, cuesta $0 y nunca expone casos individuales (Ley 29733
 - Sin `localidad`; edad y sexo solo por departamento y año; celdas de 1–4 casos suprimidas («<5»).
 - Sin secretos: todas las fuentes son públicas; el tablero no tiene backend ni base de datos expuesta.
 
+## Escala y operación (propuesta, 2026-12-30)
+
+**Cuántos usuarios soporta.** El tablero es estático y lo sirve una CDN, así que la concurrencia no es el
+límite: miles de visitas a la vez reciben archivos ya hechos. El límite es la **cuota mensual** del plan gratuito.
+
+| Hosting gratuito | Límite que importa | Visitas al mes (≈ 20 peticiones y 400 KB por visita) | Si se supera |
+|---|---|---|---|
+| Vercel Hobby | 1 M peticiones y 100 GB al mes | ≈ 50 000 | Pausa el proyecto (hasta ~30 días) |
+| Cloudflare Pages Free | Estáticos ilimitados; 500 compilaciones al mes | Sin tope por tráfico | — |
+
+Riesgo: en una epidemia con cobertura de prensa el tráfico sube justo cuando el tablero más se necesita.
+
+**Cadencia de actualización.**
+
+| Tarea (GitHub Actions) | Cuándo | Fuente |
+|---|---|---|
+| Diaria | Lunes a viernes, después del corte de las 08:00 | Sala diaria del CDC (año en curso) |
+| Semanal | Tras la publicación de la sala de metaxénicas | Sala semanal (2021–2026), clima NASA, mar NOAA |
+| Bajo demanda | Cuando el CDC publique una base nueva | CSV histórico (descarga manual) |
+
+**Mejoras de arquitectura.**
+1. Clima de Open-Meteo calculado una vez al día por la tarea diaria y publicado como archivo estático,
+   en vez de que cada visitante consulte la API (sin dependencia en vivo ni cuota por visitante, CSP más estricta).
+2. Datos partidos por departamento y cargados bajo demanda; pocos archivos por visita.
+3. Barrera de calidad: si una descarga falla o no cuadra, se publica lo último bueno y se abre un aviso (issue).
+4. Aviso de frescura en el tablero si el último corte tiene más de 3 días hábiles.
+5. Git guarda solo el estado vigente de la capa oro; las instantáneas diarias, como series acumuladas
+   compactas, para que el repositorio no crezca sin control.
+
 ## Pendiente de documentar
 
 - Diagrama final con el flujo de GitHub Actions y Vercel (plan 4).
