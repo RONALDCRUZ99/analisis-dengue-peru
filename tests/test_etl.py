@@ -41,3 +41,11 @@ def test_ubigeo_del_ign():
     assert _ubigeo("PE200104") == "200104"  # Castilla, Piura
     assert _ubigeo("207") is None           # código del país, no es ubigeo
     assert EQUIVALENCIAS["120606"] == "120699"  # Pangoa → «Mazamari - Pangoa»
+
+
+def test_nivel_del_ubigeo_inei():
+    from etl.poblacion import nivel
+    assert nivel("000000") == "pais"
+    assert nivel("200000") == "departamento"   # Piura
+    assert nivel("200100") == "provincia"      # Piura
+    assert nivel("200104") == "distrito"       # Castilla

@@ -20,5 +20,16 @@
     "sha256": "6afa22abb4aa6a59bade919bdb63993695ace6ca6f0e6c6b6e0320c3fbb0e6c1",
     "modificado": "Fri, 18 Dec 2026 15:33:54 GMT",
     "descargado": "2026-12-30T05:10:08+00:00"
+  },
+  "inei_poblacion": {
+    "nombre": "Perú: población total proyectada al 30 de junio, por departamento, provincia y distrito, 2018-2026 (INEI)",
+    "ficha": "https://www.gob.pe/institucion/inei/informes-publicaciones/6894980-peru-poblacion-total-proyectada-al-30-de-junio-de-cada-ano-segun-departamento-provincia-y-distrito-2018-2026",
+    "url": "https://cdn.www.gob.pe/uploads/document/file/8261096/6894980-peru-poblacion-total-proyectada-al-30-de-junio-de-cada-ano-segun-departamento-provincia-y-distrito-2018-2026.xlsx",
+    "licencia": "Información pública del Estado peruano (se cita la fuente)",
+    "acceso": "automatico",
+    "tamano": 212580,
+    "sha256": "9436df29b883fd4a9db3705040a6668ff4efe7047c2643249b6b6bedd90d5c8b",
+    "modificado": "Mon, 16 Feb 2026 22:05:15 GMT",
+    "descargado": "2026-12-30T05:24:51+00:00"
   }
 }

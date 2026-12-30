@@ -27,4 +27,11 @@ FUENTES = {
         "archivo": "ign_limites.geojson.zip",
         "licencia": "CC BY-IGO",
     },
+    "inei_poblacion": {
+        "nombre": "Perú: población total proyectada al 30 de junio, por departamento, provincia y distrito, 2018-2026 (INEI)",
+        "ficha": "https://www.gob.pe/institucion/inei/informes-publicaciones/6894980-peru-poblacion-total-proyectada-al-30-de-junio-de-cada-ano-segun-departamento-provincia-y-distrito-2018-2026",
+        "url": "https://cdn.www.gob.pe/uploads/document/file/8261096/6894980-peru-poblacion-total-proyectada-al-30-de-junio-de-cada-ano-segun-departamento-provincia-y-distrito-2018-2026.xlsx",
+        "archivo": "inei_poblacion.xlsx",
+        "licencia": "Información pública del Estado peruano (se cita la fuente)",
+    },
 }

@@ -71,3 +71,15 @@
 - **Decisión:** tabla de equivalencias 120604/120606 → 120699. Los distritos sin polígono se pintan
   dentro de su provincia y aparecen con nombre en el cuadro de distritos.
 - **Resultado:** 99,83 % de los casos caen en un polígono de distrito; el 100 % en uno de provincia.
+
+## D-011 · Población del INEI 2018–2026; incidencia solo desde 2018 (2026-12-30)
+
+- **Contexto:** REUNIS (MINSA) muestra la población solo en un tablero de Tableau, sin archivo. HDX
+  (COD-PS) solo trae departamentos. El INEI publica en gob.pe un Excel por distrito y año, 2018–2026,
+  que incluye los distritos creados hasta 2025 (Alto Trujillo, Unión Asháninka…).
+- **Decisión:** usar el cuadro del INEI como denominador. La incidencia se calcula desde 2018; los años
+  2000–2017 se muestran solo con casos (no se inventa población con métodos no oficiales).
+- **Validación:** suma de distritos = provincia = departamento = Perú en los 9 años (0 diferencias);
+  todo distrito con casos desde 2018 tiene población. Para el polígono «Mazamari - Pangoa» (120699)
+  se suma la población de ambos distritos.
+- **Alcance:** el canal endémico usa los 5–7 años previos, que quedan cubiertos (2019–2025).
