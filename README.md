@@ -5,7 +5,7 @@ encima de lo normal y qué puede venir, en un tablero web con mapa que se actual
 
 **Estado:** ✅ [Plan 0](docs/PLAN-0.md) preguntas y fuentes · ✅ [Plan 1](docs/PLAN-1.md) ETL · ✅ [Plan 2](docs/PLAN-2.md) análisis → [hallazgos](docs/HALLAZGOS.md) · ⏭ Plan 3 tablero web
 
-Documentación: [calidad](docs/CALIDAD.md) · [geografía](docs/GEOGRAFIA.md) · [población](docs/POBLACION.md) ·
+Documentación: [arquitectura](docs/ARQUITECTURA.md) · [calidad](docs/CALIDAD.md) · [geografía](docs/GEOGRAFIA.md) · [población](docs/POBLACION.md) ·
 [diccionario](docs/DICCIONARIO.md) · [decisiones](docs/DECISIONES.md)
 
 ## Fuentes
