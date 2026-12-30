@@ -49,3 +49,36 @@ def test_nivel_del_ubigeo_inei():
     assert nivel("200000") == "departamento"   # Piura
     assert nivel("200100") == "provincia"      # Piura
     assert nivel("200104") == "distrito"       # Castilla
+
+
+# --- Capa oro: lo que se publica (data/public/oro) ---
+import json  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+ORO = Path(__file__).resolve().parent.parent / "data" / "public" / "oro"
+PROHIBIDAS = {"localidad", "localcod", "edad", "edad_anios", "_edad", "diresa"}
+
+
+def _cargar(nombre):
+    return json.loads((ORO / nombre).read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("archivo", ["anual.json", "semanal_departamento.json", "semanal_provincia.json",
+                                     "perfil_departamento.json"])
+def test_oro_sin_campos_personales(archivo):
+    assert not PROHIBIDAS & set(_cargar(archivo)["columnas"])
+
+
+def test_oro_suprime_celdas_pequenas():
+    p = _cargar("perfil_departamento.json")
+    i_casos, i_sup = p["columnas"].index("casos"), p["columnas"].index("suprimido")
+    for fila in p["filas"]:
+        if fila[i_sup]:
+            assert fila[i_casos] is None          # oculto
+        else:
+            assert fila[i_casos] >= 5             # nada visible por debajo del umbral
+
+
+def test_oro_concilia_con_la_plata():
+    controles = _cargar("metadatos.json")["conciliacion"]
+    assert len(set(controles.values())) == 1

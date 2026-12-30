@@ -34,10 +34,10 @@ data/public/    ORO     · agregados sin datos personales → esto lee la web (S
 | 1.4 | Calidad: 14 reglas ISO/IEC 25012 con informe (aprobado; 3 avisos) | `data/public/calidad.json` + [CALIDAD.md](CALIDAD.md) | ✅ |
 | 1.5 | Geografía: límites IGN (HDX) y cruce por ubigeo | 99,83 % de casos con polígono; 10 distritos nuevos en su provincia → [GEOGRAFIA.md](GEOGRAFIA.md) | ✅ |
 | 1.6 | Población INEI por distrito 2018–2026 (denominador de la incidencia) | 1 892 distritos, jerarquía sin diferencias → [POBLACION.md](POBLACION.md) | ✅ |
-| 1.7 | Oro: agregados públicos con supresión de celdas pequeñas | JSON para el tablero | ⏳ |
+| 1.7 | Oro: agregados públicos con supresión de celdas pequeñas y conciliación | 4 archivos JSON (~1,8 MB) + metadatos → [DICCIONARIO.md](DICCIONARIO.md) | ✅ |
 | 1.8 | Año en curso: sala situacional semanal (PDF) → fallecidos, serotipos, distrito | Datos 2026 | ⏳ |
 | 1.9 | Clima histórico (Open-Meteo) por capital de provincia | Base del análisis de rezago | ⏳ |
-| 1.10 | Pruebas + `DICCIONARIO.md` + [DECISIONES.md](DECISIONES.md) | Documentación completa | 🔄 pruebas y decisiones listas |
+| 1.10 | Pruebas + [DICCIONARIO.md](DICCIONARIO.md) + [DECISIONES.md](DECISIONES.md) | Documentación completa | 🔄 falta cerrar con 1.8 y 1.9 |
 
 ## Cómo correrlo
 
@@ -54,6 +54,7 @@ python -m etl.limpiar         # 1.3  genera la capa plata
 python -m etl.calidad         # 1.4  valida; si falla una regla «error», se detiene
 python -m etl.geografia       # 1.5  baja el mapa del IGN (HDX) y cruza los casos por ubigeo
 python -m etl.poblacion       # 1.6  población INEI por distrito y año, con validación jerárquica
+python -m etl.oro             # 1.7  agregados públicos (data/public/oro) y diccionario
 python -m pytest -q           # pruebas
 ```
 

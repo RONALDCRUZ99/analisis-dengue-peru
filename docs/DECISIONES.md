@@ -83,3 +83,17 @@
   todo distrito con casos desde 2018 tiene población. Para el polígono «Mazamari - Pangoa» (120699)
   se suma la población de ambos distritos.
 - **Alcance:** el canal endémico usa los 5–7 años previos, que quedan cubiertos (2019–2025).
+
+## D-012 · Capa oro: qué se publica y cómo (2026-12-30)
+
+- **Archivos:** anual (territorio × año), semanal por departamento y por provincia (desde 2018), perfil
+  por departamento (curso de vida × sexo) y metadatos. JSON compacto `{columnas, filas}`: ~1,8 MB en total.
+- **Privacidad:** distrito × semana no se publica como archivo (el tablero usa distrito × año); edad y
+  sexo solo por departamento y año, con supresión de 1 a 4 casos (530 de 3 931 celdas). Pruebas
+  automáticas impiden publicar campos personales o celdas pequeñas visibles.
+- **Conciliación:** cada archivo suma exactamente los 1 065 274 casos de la capa plata; si no, el proceso
+  se detiene. Contraste externo: Piura 2023 = 79 304, 2024 = 32 246, 2025 = 1 117, iguales a la sala
+  situacional del CDC (SE 42-2026).
+- **Advertencia para el análisis:** distritos muy pequeños dan incidencias enormes con pocos casos
+  (Llipata: 172 casos, 1 891 hab. → 9 096 por 100 000). El tablero mostrará siempre casos junto a la
+  tasa; el suavizado de tasas se evalúa en el plan 2.

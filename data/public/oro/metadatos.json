@@ -1,0 +1,90 @@
+{
+  "generado": "2026-12-30T05:30:29+00:00",
+  "corte": {
+    "casos_historicos": {
+      "desde": 2000,
+      "hasta": 2025,
+      "fuente": "Vigilancia Epidemiológica de dengue (CDC-MINSA)"
+    },
+    "poblacion": {
+      "desde": 2018,
+      "hasta": 2026,
+      "fuente": "Perú: población total proyectada al 30 de junio, por departamento, provincia y distrito, 2018-2026 (INEI)"
+    },
+    "mapa": {
+      "fuente": "Límites administrativos del Perú, COD-AB (OCHA/HDX; fuente: Instituto Geográfico Nacional)"
+    }
+  },
+  "privacidad": "Edad y sexo solo por departamento y año; de 1 a 4 casos se publica como null («<5»).",
+  "conciliacion": {
+    "plata": 1065274,
+    "anual_departamentos": 1065274,
+    "anual_distritos": 1065274,
+    "semanal_peru": 1065274,
+    "perfil_publicado_mas_suprimido_mas_sin_edad": 1065274
+  },
+  "archivos": [
+    {
+      "archivo": "anual.json",
+      "filas": 8462,
+      "kb": 615.4,
+      "columnas": [
+        "nivel",
+        "ubigeo",
+        "ubigeo_mapa",
+        "nombre",
+        "anio",
+        "casos",
+        "confirmados",
+        "probables",
+        "sin_alarma",
+        "con_alarma",
+        "graves",
+        "poblacion",
+        "incidencia"
+      ]
+    },
+    {
+      "archivo": "semanal_departamento.json",
+      "filas": 17077,
+      "kb": 706.7,
+      "columnas": [
+        "ubigeo_dep",
+        "anio",
+        "semana",
+        "inicio",
+        "casos",
+        "confirmados",
+        "probables",
+        "sin_alarma",
+        "con_alarma",
+        "graves"
+      ]
+    },
+    {
+      "archivo": "semanal_provincia.json",
+      "filas": 18292,
+      "kb": 381.3,
+      "columnas": [
+        "ubigeo_prov",
+        "anio",
+        "semana",
+        "casos",
+        "graves"
+      ]
+    },
+    {
+      "archivo": "perfil_departamento.json",
+      "filas": 3931,
+      "kb": 138.1,
+      "columnas": [
+        "ubigeo_dep",
+        "anio",
+        "curso_vida",
+        "sexo",
+        "casos",
+        "suprimido"
+      ]
+    }
+  ]
+}
