@@ -146,3 +146,29 @@
 - En D-012 se puso a Llipata (172 casos, 1 891 hab.) como ejemplo de tasa engañosa. El suavizado bayesiano
   empírico (plan 2.6) le da peso propio 0,93: 172 casos bastan para confiar en su tasa. El problema de
   números pequeños existe pero es acotado (57 de 3 165 distritos-año). El mapa usará la tasa suavizada.
+
+## D-017 · Tablero estático en Vercel (2026-12-30)
+
+- **Decisión del usuario:** Vercel (plan Hobby) hasta que el tráfico crezca y haya donaciones.
+- **Técnica:** Next.js con exportación estática, mapa con d3-geo en SVG sobre límites IGN simplificados (TopoJSON),
+  sin mapa base de terceros ni claves de API.
+- **Riesgo aceptado:** el plan Hobby incluye ~1 M de peticiones y 100 GB al mes (≈ 50 000 visitas); si se supera,
+  Vercel pausa el proyecto. Mitigación: pocos archivos por visita, datos por departamento bajo demanda, y el
+  sitio queda portable a Cloudflare Pages (estáticos sin tope) si hace falta. Ver [ARQUITECTURA](ARQUITECTURA.md).
+
+## D-018 · Año en curso desde la sala diaria del CDC, descargada a diario (2026-12-30)
+
+- **Contexto:** el PDF semanal (D-013) va con 2–3 semanas de atraso y sus tablas a veces son imágenes. La
+  sala diaria del CDC (app Shiny, lunes a viernes, corte 08:00) trae casos, fallecidos, la serie semanal por
+  departamento y una tabla **por distrito**, en Excel. Contraste en [CONTRASTE](CONTRASTE.md).
+- **Acceso:** el Excel solo se genera dentro de una sesión del navegador. Con aprobación del usuario se usa un
+  navegador automático (Playwright) que se identifica con el User-Agent del proyecto, abre una sola sesión al
+  día, pulsa «Procesar» y descarga tabla por tabla con pausas. `robots.txt` no existe y no hay términos de uso
+  publicados; si el CDC pide no hacerlo, se vuelve a la descarga manual.
+- **Validación:** si no cuadran los totales entre tablas (indicadores = semanal = distritos = perfil) no se
+  publica y se conserva lo último bueno.
+- **Detalles:** Lima = DIRIS Lima Norte, Sur, Centro y Este + Lima Región. «\*\*\*\*» junto a una unidad = «con
+  casos en investigación». Las 2 últimas semanas se marcan preliminares. 14 distritos nuevos sin polígono IGN
+  se muestran en su provincia (como D-010). Nombres distintos se corrigen en `ALIAS` (Nazca → Nasca).
+- **Lo que no cambia:** el CSV histórico (2000–2025) sigue siendo la base del análisis; la sala diaria solo
+  cubre el año en curso y el PDF semanal queda como respaldo.

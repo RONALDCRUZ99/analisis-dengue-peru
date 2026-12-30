@@ -10,7 +10,8 @@ Documentación: [arquitectura](docs/ARQUITECTURA.md) · [calidad](docs/CALIDAD.m
 
 ## Fuentes
 
-- Sala situacional de dengue, CDC-MINSA (PDF semanal, año en curso)
+- Sala situacional diaria de dengue, CDC-MINSA (año en curso, descarga automática de lunes a viernes; [D-018](docs/DECISIONES.md))
+- Sala situacional de dengue, CDC-MINSA (PDF semanal, respaldo)
 - Población proyectada por distrito 2018–2026, INEI
 - Clima diario: NASA POWER (MERRA-2), NASA Langley Research Center
 - Temperatura del mar, índice Niño 1+2: NOAA Climate Prediction Center

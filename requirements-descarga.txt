@@ -1,0 +1,3 @@
+-r requirements.txt
+# Descarga automática de la sala diaria del CDC (app Shiny) con un navegador sin interfaz. Ver D-018.
+playwright==1.66.1

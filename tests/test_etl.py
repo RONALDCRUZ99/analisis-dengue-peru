@@ -144,3 +144,48 @@ def test_suavizado_entre_cruda_y_departamento():
     from analisis.indicadores import cargar
     for r in cargar("incidencia_suavizada.json"):
         assert 0 <= r["peso_propio"] <= 1
+
+
+# --- Sala diaria (D-018) ---------------------------------------------------------------------------
+def _xlsx(ruta, filas):
+    import openpyxl
+    libro = openpyxl.Workbook()
+    for fila in filas:
+        libro.active.append(fila)
+    libro.save(ruta)
+
+
+def _sala_diaria(carpeta, casos_piura=10):
+    cab = ("N°", "DIRIS/GERESA/DIRESA", "Confirmados", "Probables", "Total de casos", "%", "Incidencia x 100 mil",
+           "En investigación", "Relacionados a dengue", "Total de fallecidos", "% de fallecidos", "Letalidad (%)")
+    _xlsx(carpeta / "indicadores.xlsx", [cab,
+          (1, "PIURA", 6, 4, 10, 0, 0, 1, 1, 2, 0, 0),
+          (2, "DIRIS LIMA NORTE****", 3, 2, 5, 0, 0, 0, 1, 1, 0, 0),
+          (3, "LIMA REGIÓN****", 1, 1, 2, 0, 0, 0, 0, 0, 0, 0),
+          (4, "TOTAL", 10, 7, 17, 0, 0, 1, 2, 3, 0, 0)])
+    _xlsx(carpeta / "casos_por_semana.xlsx", [("Departamento", "1", "2", "Total"),
+          ("PIURA", 4, casos_piura - 4, casos_piura), ("LIMA", 3, 4, 7), ("Total", 7, casos_piura + 0, casos_piura + 7)])
+
+
+def test_sala_diaria_suma_lima_y_valida(tmp_path):
+    from etl.sala_diaria import leer
+    _sala_diaria(tmp_path)
+    leido = leer(tmp_path)
+    assert leido["departamentos"]["15"]["casos"] == 7  # DIRIS + Lima Región = Lima
+    assert leido["departamentos"]["20"]["defunciones"] == 2
+    assert [u["marca_cdc"] for u in leido["unidades"]] == [False, True, True]
+
+
+def test_sala_diaria_rechaza_lo_que_no_cuadra(tmp_path):
+    from etl.sala_diaria import ErrorValidacion, leer
+    _sala_diaria(tmp_path, casos_piura=11)  # la semanal dice 11 y los indicadores 10
+    with pytest.raises(ErrorValidacion):
+        leer(tmp_path)
+
+
+@pytest.mark.parametrize("anio", [2009, 2020, 2023, 2026])
+def test_sala_diaria_semana_igual_que_el_etl(anio):
+    from etl.sala_diaria import inicio_semana
+    con = duckdb.connect()
+    con.execute(PASOS[0])
+    assert inicio_semana(anio, 1) == con.execute("SELECT inicio_se1(?)", [anio]).fetchone()[0]

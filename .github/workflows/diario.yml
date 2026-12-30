@@ -1,0 +1,62 @@
+# Actualización diaria del año en curso desde la sala situacional diaria del CDC (D-018).
+# Lunes a viernes 09:30 hora de Lima (14:30 UTC), después del corte de las 08:00.
+name: Actualización diaria
+
+on:
+  schedule:
+    - cron: "30 14 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write  # solo para guardar la capa oro actualizada en este repositorio
+
+concurrency:
+  group: datos
+  cancel-in-progress: false
+
+jobs:
+  sala-diaria:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-descarga.txt
+
+      - name: Dependencias
+        run: |
+          pip install -r requirements-descarga.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Descargar la sala diaria del CDC
+        run: python -m etl.descarga_sala_diaria
+
+      - name: Validar y generar la capa oro
+        run: python -m etl.sala_diaria
+
+      - name: Pruebas
+        run: python -m pytest -q
+
+      - name: Guardar el Excel descargado (auditoría, 90 días)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sala-diaria-${{ github.run_id }}
+          path: data/raw/sala_diaria/
+          retention-days: 90
+
+      - name: Publicar si hay cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/public/oro/sala_diaria*.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios: el CDC aún no publica un corte nuevo."
+          else
+            CORTE=$(python -c "import json;print(json.load(open('data/public/oro/sala_diaria.json',encoding='utf-8'))['corte'])")
+            git commit -m "Datos: sala diaria del CDC, corte $CORTE"
+            git push
+          fi
