@@ -140,3 +140,9 @@
   Base de 7 años; si quedan menos de 5, se amplía hasta 10 años atrás.
 - **Limitación:** con la expansión del dengue (p. ej. Lima), un año puede salir «epidemia» frente a una
   base de años en que la enfermedad casi no existía allí; el tablero lo explicará.
+
+## D-016 · Corrección: Llipata no es un caso de números pequeños (2026-12-30)
+
+- En D-012 se puso a Llipata (172 casos, 1 891 hab.) como ejemplo de tasa engañosa. El suavizado bayesiano
+  empírico (plan 2.6) le da peso propio 0,93: 172 casos bastan para confiar en su tasa. El problema de
+  números pequeños existe pero es acotado (57 de 3 165 distritos-año). El mapa usará la tasa suavizada.

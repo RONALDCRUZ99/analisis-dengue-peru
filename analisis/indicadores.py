@@ -123,6 +123,39 @@ def estacionalidad(desde: int = 2010, hasta: int = 2025, minimo: int = 50) -> li
     return filas
 
 
+# --- 2.6 · Suavizado bayesiano empírico (problema de números pequeños) -------------------------------
+def suavizado_bayesiano(desde: int = 2018) -> list[list]:
+    """Incidencia por distrito suavizada hacia la de su departamento (Marshall 1991, método de momentos).
+
+    w = φ / (φ + m / población), suavizada = w × tasa + (1 − w) × m, donde m es la tasa del departamento y
+    φ la varianza «real» entre distritos (varianza observada menos la que se espera solo por azar).
+    Incluye distritos con 0 casos (si se omiten, el promedio sale inflado).
+    """
+    casos = {(f["ubigeo"], f["anio"]): f["casos"] for f in cargar("anual.json") if f["nivel"] == "distrito"}
+    poblacion: dict[tuple[str, int], int] = {}
+    ruta = ORO.parent / "poblacion.csv"
+    for linea in ruta.read_text(encoding="utf-8").splitlines()[1:]:
+        ubigeo, nivel, _, anio, pob = linea.split(",")
+        if nivel == "distrito" and int(anio) >= desde and int(pob) > 0:
+            poblacion[(ubigeo, int(anio))] = int(pob)
+    grupos: dict[tuple[str, int], list[tuple[str, int, int]]] = {}
+    for (ubigeo, anio), pob in poblacion.items():
+        if anio <= 2025:
+            grupos.setdefault((ubigeo[:2], anio), []).append((ubigeo, casos.get((ubigeo, anio), 0), pob))
+    filas = []
+    for (_dep, anio), distritos in sorted(grupos.items()):
+        total_c = sum(c for _, c, _ in distritos)
+        total_p = sum(p for _, _, p in distritos)
+        m = total_c / total_p
+        s2 = sum(p * (c / p - m) ** 2 for _, c, p in distritos) / total_p
+        phi = max(s2 - m / (total_p / len(distritos)), 0.0)
+        for ubigeo, c, p in distritos:
+            w = phi / (phi + m / p) if phi > 0 else 0.0
+            tasa = c / p
+            filas.append([ubigeo, anio, c, p, round(tasa * 1e5, 1), round((w * tasa + (1 - w) * m) * 1e5, 1), round(w, 3)])
+    return filas
+
+
 def construir() -> None:
     ultimo = max(f["anio"] for f in cargar("semanal_departamento.json"))
     canal = canal_endemico(ultimo) + canal_endemico(ultimo + 1)  # el último año (evaluación) y el siguiente
@@ -130,7 +163,102 @@ def construir() -> None:
             ["ubigeo_dep", "anio", "semana", "q1", "mediana", "q3", "casos", "zona", "anios_base"], canal)
     est = estacionalidad()
     guardar("estacionalidad.json", ["ubigeo_dep", "anios", "se_inicio", "se_mitad", "se_fin", "se_pico"], est)
-    print(f"canal endémico: {len(canal):,} filas (años {ultimo} y {ultimo + 1}) · estacionalidad: {len(est)} territorios")
+    rc = rezago_clima()
+    guardar("rezago_clima.json", ["ubigeo_prov", "variable", "mejor_rezago", "r", "semanas", "curva_r_0a12", "casos"], rc)
+    eb = suavizado_bayesiano()
+    guardar("incidencia_suavizada.json",
+            ["ubigeo", "anio", "casos", "poblacion", "incidencia", "incidencia_suavizada", "peso_propio"], eb)
+    rn = rezago_nino()
+    guardar("rezago_nino.json", ["ubigeo_dep", "mejor_rezago", "r", "semanas", "curva_r_0a26"], rn)
+    print(f"canal endémico: {len(canal):,} filas (años {ultimo} y {ultimo + 1}) · estacionalidad: {len(est)} territorios"
+          f" · rezago clima: {len(rc)} · rezago Niño: {len(rn)}")
+
+
+
+
+# --- 2.4 y 2.5 · Clima, mar y rezago ---------------------------------------------------------------
+REZAGOS = range(0, 13)  # semanas
+
+
+def _anomalias(serie: dict[tuple[int, int], float]) -> dict[tuple[int, int], float]:
+    """Resta a cada valor el promedio de su semana del año (quita la estacionalidad)."""
+    por_semana: dict[int, list[float]] = {}
+    for (_, se), v in serie.items():
+        por_semana.setdefault(se, []).append(v)
+    promedio = {se: sum(v) / len(v) for se, v in por_semana.items()}
+    return {k: v - promedio[k[1]] for k, v in serie.items()}
+
+
+def _correlacion(x: list[float], y: list[float]) -> float | None:
+    n = len(x)
+    if n < 30:
+        return None
+    mx, my = sum(x) / n, sum(y) / n
+    sxy = sum((a - mx) * (b - my) for a, b in zip(x, y, strict=True))
+    sxx = sum((a - mx) ** 2 for a in x)
+    syy = sum((b - my) ** 2 for b in y)
+    return sxy / (sxx * syy) ** 0.5 if sxx and syy else None
+
+
+def _semanas_ordenadas(serie: dict[tuple[int, int], float]) -> list[tuple[int, int]]:
+    return sorted(serie)
+
+
+def correlacion_con_rezago(x: dict, y: dict, rezagos=REZAGOS) -> list[tuple[int, float | None, int]]:
+    """corr(x en t − k, y en t) para cada rezago k, con las semanas en orden cronológico."""
+    claves = _semanas_ordenadas(y)
+    indice = {k: i for i, k in enumerate(sorted(set(x) | set(y)))}
+    orden = sorted(indice, key=indice.get)
+    resultado = []
+    for k in rezagos:
+        pares = []
+        for clave in claves:
+            i = indice[clave] - k
+            if i >= 0 and orden[i] in x:
+                pares.append((x[orden[i]], y[clave]))
+        r = _correlacion([a for a, _ in pares], [b for _, b in pares])
+        resultado.append((k, None if r is None else round(r, 3), len(pares)))
+    return resultado
+
+
+def rezago_clima(minimo_casos: int = 500) -> list[list]:
+    """Por provincia (2018–2025): rezago con mayor correlación entre anomalías de clima y de log(casos+1)."""
+    casos: dict[str, dict[tuple[int, int], float]] = {}
+    for f in cargar("semanal_provincia.json"):
+        casos.setdefault(f["ubigeo_prov"], {})[(f["anio"], f["semana"])] = f["casos"]
+    clima: dict[str, dict[str, dict[tuple[int, int], float]]] = {}
+    for f in cargar("clima_semanal_provincia.json"):
+        if f["dias_con_dato"] == 7 and f["anio"] <= 2025:
+            for var in ("lluvia_mm", "temp_media", "humedad"):
+                clima.setdefault(f["ubigeo_prov"], {}).setdefault(var, {})[(f["anio"], f["semana"])] = f[var]
+
+    filas = []
+    for prov, serie in casos.items():
+        if sum(serie.values()) < minimo_casos or prov not in clima:
+            continue
+        semanas = [k for k in clima[prov]["lluvia_mm"] if 2018 <= k[0] <= 2025]
+        y = _anomalias({k: log(serie.get(k, 0) + 1) for k in semanas})  # semanas sin casos = 0
+        for var, valores in clima[prov].items():
+            x = _anomalias({k: valores[k] for k in semanas if k in valores})
+            curva = correlacion_con_rezago(x, y)
+            validos = [c for c in curva if c[1] is not None]
+            mejor = max(validos, key=lambda c: c[1])
+            filas.append([prov, var, mejor[0], mejor[1], mejor[2], [c[1] for c in curva], sum(serie.values())])
+    return filas
+
+
+def rezago_nino(departamentos=("24", "20", "14", "13"), rezagos=range(0, 27)) -> list[list]:
+    """Costa norte (2000–2025): anomalía Niño 1+2 (ya es anomalía) vs anomalía de log(casos+1) del departamento."""
+    nino = {(f["anio"], f["semana"]): f["nino12_anomalia"] for f in cargar("nino12_semanal.json")}
+    series = series_semanales()
+    filas = []
+    for dep in departamentos:
+        y = _anomalias({(a, se + 1): log(v + 1) for a, s in series[dep].items() for se, v in enumerate(s[:52])})
+        curva = correlacion_con_rezago(nino, y, rezagos)
+        validos = [c for c in curva if c[1] is not None]
+        mejor = max(validos, key=lambda c: c[1])
+        filas.append([dep, mejor[0], mejor[1], mejor[2], [c[1] for c in curva]])
+    return filas
 
 
 if __name__ == "__main__":

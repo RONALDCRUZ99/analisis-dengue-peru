@@ -123,3 +123,24 @@ def test_clima_semana_epidemiologica(dia, anio, semana):
                 "25.0 temp_media, 30.0 temp_max, 20.0 temp_min, 70.0 humedad", [dia])
     fila = con.execute(f"SELECT anio, semana FROM ({SEMANAL})").fetchone()
     assert fila == (anio, semana)
+
+
+# --- Plan 2: indicadores ---
+def test_anios_epidemicos_nacionales_coinciden_con_los_registrados():
+    from analisis.indicadores import anios_epidemicos, series_semanales
+    epid = anios_epidemicos(series_semanales()["00"])
+    assert [a for a, e in epid.items() if e] == [2017, 2023, 2024]
+
+
+def test_canal_endemico_zonas_coherentes():
+    from analisis.indicadores import cargar
+    for r in cargar("canal_endemico.json"):
+        assert r["q1"] <= r["mediana"] <= r["q3"]
+        if r["casos"] is not None and r["casos"] > r["q3"]:
+            assert r["zona"] == "epidemia"
+
+
+def test_suavizado_entre_cruda_y_departamento():
+    from analisis.indicadores import cargar
+    for r in cargar("incidencia_suavizada.json"):
+        assert 0 <= r["peso_propio"] <= 1

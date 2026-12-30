@@ -3,7 +3,7 @@
 Proyecto independiente de análisis de datos para la comunidad: dónde está el dengue, si está por
 encima de lo normal y qué puede venir, en un tablero web con mapa que se actualiza solo.
 
-**Estado:** ✅ [Plan 0](docs/PLAN-0.md) preguntas y fuentes · ✅ [Plan 1](docs/PLAN-1.md) ETL · ⏭ Plan 2 análisis exploratorio
+**Estado:** ✅ [Plan 0](docs/PLAN-0.md) preguntas y fuentes · ✅ [Plan 1](docs/PLAN-1.md) ETL · ✅ [Plan 2](docs/PLAN-2.md) análisis → [hallazgos](docs/HALLAZGOS.md) · ⏭ Plan 3 tablero web
 
 Documentación: [calidad](docs/CALIDAD.md) · [geografía](docs/GEOGRAFIA.md) · [población](docs/POBLACION.md) ·
 [diccionario](docs/DICCIONARIO.md) · [decisiones](docs/DECISIONES.md)
@@ -13,6 +13,7 @@ Documentación: [calidad](docs/CALIDAD.md) · [geografía](docs/GEOGRAFIA.md) ·
 - Sala situacional de dengue, CDC-MINSA (PDF semanal, año en curso)
 - Población proyectada por distrito 2018–2026, INEI
 - Clima diario: NASA POWER (MERRA-2), NASA Langley Research Center
+- Temperatura del mar, índice Niño 1+2: NOAA Climate Prediction Center
 - Vigilancia Epidemiológica de dengue, CDC-MINSA · Plataforma Nacional de Datos Abiertos (ODC-By)
 - Límites administrativos del Perú, COD-AB (OCHA/HDX, fuente IGN) (CC BY-IGO)
 

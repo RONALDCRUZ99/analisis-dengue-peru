@@ -3,7 +3,7 @@
 > Objetivo: responder con datos las preguntas P1–P3 del plan 0 y producir los indicadores que el tablero
 > mostrará (canal endémico, temporada, rezago del clima). Fase de CRISP-DM: «entender los datos».
 >
-> Estado: en curso · inicio 2026-12-30
+> Estado: ✅ cerrado · 2026-12-30
 
 ## Preguntas → análisis → salida
 
@@ -32,11 +32,31 @@
 | # | Paso | Estado |
 |---|---|---|
 | 2.0 | Entorno de análisis (Jupyter, matplotlib) y fuente Niño 1+2 (NOAA) | ✅ |
-| 2.1 | Evolución histórica | ⏳ |
-| 2.2 | Estacionalidad por departamento | ✅ cálculo (falta gráfico) |
-| 2.3 | Canal endémico (D-015) | ✅ cálculo (falta gráfico) |
-| 2.4 | Clima y rezago | ⏳ |
-| 2.5 | Niño costero | ⏳ |
-| 2.6 | Suavizado de incidencia | ⏳ |
-| 2.7 | Perfil de afectados | ⏳ |
-| 2.8 | HALLAZGOS.md + salidas para el tablero | ⏳ |
+| 2.1 | Evolución histórica | ✅ H1 |
+| 2.2 | Estacionalidad por departamento | ✅ H2 |
+| 2.3 | Canal endémico (D-015) | ✅ H3 |
+| 2.4 | Clima y rezago | ✅ H4 |
+| 2.5 | Niño costero | ✅ H5 |
+| 2.6 | Suavizado de incidencia | ✅ H6 (D-016) |
+| 2.7 | Perfil de afectados | ✅ H7 |
+| 2.8 | [HALLAZGOS.md](HALLAZGOS.md) + salidas para el tablero | ✅ |
+
+## Cómo correrlo
+
+```bash
+pip install -r requirements-analisis.txt
+python -m etl.nino                  # índice Niño 1+2 (NOAA)
+python -m analisis.indicadores      # canal endémico, temporada, rezagos, suavizado → data/public/oro
+python -m analisis.crear_cuaderno   # genera y ejecuta analisis/02_exploratorio.ipynb y docs/figuras/
+```
+
+## Lo aprendido
+
+- **Un método se valida contra hechos conocidos:** la regla de años epidémicos se eligió porque detecta
+  exactamente 2017, 2023 y 2024; dos variantes «razonables» fallaban.
+- **Mirar el gráfico corrige el texto:** la curva plana de temperatura desmintió el «rezago de 3 semanas».
+- **Quitar la estacionalidad antes de correlacionar:** si no, todo correlaciona porque todo sube en verano.
+- **Corregir lo dicho:** Llipata no era un artefacto (D-016).
+
+Siguiente: **plan 3 · diseño y tablero web** (referentes → wireframe → tablero con mapa).
+
