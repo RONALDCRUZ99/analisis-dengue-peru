@@ -34,7 +34,7 @@ incidencia · tabla descargable · aviso de datos preliminares · fuente citada.
 |---|---|---|
 | 3.1 | Referentes y estándares | ✅ |
 | 3.2 | [Requisitos (RF/RNF) y contrato de datos](REQUERIMIENTOS-TABLERO.md) | ✅ borrador |
-| 3.3 | **Wireframe en blanco y negro → aprobación del usuario antes de programar** | ⏭ |
+| 3.3 | **[Boceto en blanco y negro](boceto/) → aprobación del usuario antes de programar** | 🔄 esperando aprobación |
 | 3.4 | Mapa: geometría IGN simplificada a TopoJSON (departamento, provincia) | |
 | 3.5 | Tablero: vistas Perú → departamento → provincia, tabla de distritos | |
 | 3.6 | Clima en vivo con Open-Meteo (desde el navegador) | |

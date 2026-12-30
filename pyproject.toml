@@ -17,6 +17,7 @@ ignore = ["S608"]  # SQL armado con constantes propias, nunca con datos de usuar
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101"]
 "analisis/crear_cuaderno.py" = ["E501"]  # contiene el código de las celdas como texto
+"docs/boceto/generar.py" = ["E501"]  # HTML y CSS del boceto como texto
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
