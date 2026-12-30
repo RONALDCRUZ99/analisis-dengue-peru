@@ -338,12 +338,14 @@ def construir() -> str:
           <div class="caja mapa">{nota(3)}<h3>Provincias · incidencia {sala['anio']}</h3>{mapa_dep}{leyenda()}</div>
           <div class="caja ancha">{nota(4)}<h3>Casos por semana, {sala['anio']}, sobre su canal endémico</h3>
             {svg_curva(ej_sem, ej_canal, 640, 230, prel)}
-            <div class="relleno">{nota(5)} [Clima de la provincia elegida: lluvia y temperatura de las últimas 12 semanas
-            (NASA POWER) + pronóstico de 7 días (Open-Meteo) · dos gráficos separados, nunca doble eje]</div></div>
+            <div class="relleno">{nota(5)} [Clima y casos, mismo eje de semanas, gráficos apilados (sin doble eje):
+            1) casos · 2) anomalía de temperatura · 3) anomalía de lluvia · + pronóstico 7 días.
+            Frase: «Aquí, cuando hizo más calor de lo normal, los casos tendieron a subir (relación moderada)».
+            Costa norte: «El mar de hace 8 semanas estaba +5 °C sobre lo normal»]</div></div>
         </div>
         <div class="fila">
           <div class="caja ancha">{nota(6)}<h3>Distritos de {ej['departamento']} ({n_dis} con casos) · <span class="buscar">🔍 Buscar distrito…</span>
-            <span class="sel">Descargar CSV</span></h3>
+            <span class="sel">Descargar CSV · Excel</span></h3>
             <table><tr><th>Distrito ▾</th><th>Provincia</th><th>Casos ▾</th><th>x100 mil</th><th>Graves</th><th>Fallec.</th></tr>{filas_dis}</table>
             <p class="fuente">Mostrando 8 de {n_dis} · ordenar por columna · histórico 2018–2025 con tasa suavizada (D-016).</p></div>
           <div class="caja">{nota(7)}<h3>Formas clínicas y perfil</h3>
@@ -355,7 +357,8 @@ def construir() -> str:
         <li>Temporada típica en lenguaje simple (RF-09).</li>
         <li>Mapa acercado con sus provincias; clic en una provincia filtra la tabla (RF-05).</li>
         <li>Curva del departamento sobre su canal endémico (RF-08).</li>
-        <li>Clima: histórico + pronóstico, en gráficos separados (RF-11).</li>
+        <li>Clima y casos alineados por semana (anomalías), con la relación medida en el plan 2 y la advertencia
+          «asociación, no causa» (RF-11, RF-12).</li>
         <li>Tabla de distritos con buscador, orden y descarga (RF-06, RF-15).</li>
         <li>Formas clínicas y perfil (RF-10, RF-13).</li>
       </ol>
